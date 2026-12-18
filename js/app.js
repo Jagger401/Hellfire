@@ -3,21 +3,22 @@
   'use strict';
   const C = self.HFChess, Engine = self.HFEngine;
   const { Board, WHITE, BLACK, PAWN, KING, uci, parseUci, mFrom, mTo, mPromo, mv, typeOf, colorOf, rankOf, fileOf, sqName } = C;
-  const VERSION = '1.0.0';
+  const VERSION = '1.1.0';
   const KEY = 'hellfire-mobile-v1';
   const $ = id => document.getElementById(id);
   const LETTER = ' pnbrqk';
 
   // ---- state ---------------------------------------------------------------------
-  const state = { side: 'w', risk: 250, time: 5, showEval: true, flip: false, moves: [], info: {}, last: null, started: Date.now() };
+  const state = { side: 'w', risk: 250, time: 5, showEval: true, flip: false, edit: false, blackBottom: false, moves: [], info: {}, last: null, started: Date.now() };
   let board = new Board(), sel = -1, targets = [], thinking = false, token = 0, thinkStart = 0, thinkSecs = 0, pendingPromo = null, toast = '';
 
   function load() {
     try {
       const raw = localStorage.getItem(KEY); if (!raw) return;
       const s = JSON.parse(raw);
-      for (const k of ['side', 'risk', 'time', 'showEval', 'flip', 'info', 'last', 'started']) if (k in s) state[k] = s[k];
+      for (const k of ['side', 'risk', 'time', 'showEval', 'flip', 'edit', 'blackBottom', 'info', 'last', 'started']) if (k in s) state[k] = s[k];
       state.risk = Math.min(400, Math.max(55, +state.risk || 250)); state.time = Math.min(30, Math.max(1, +state.time || 5));
+      if (!('blackBottom' in s)) state.blackBottom = (state.side === 'b') !== !!state.flip; // saves from 1.0
       const b = new Board();
       for (const u of s.moves || []) { try { b.pushUci(u); state.moves.push(u); } catch (e) { break; } }
       board = b;
@@ -25,7 +26,8 @@
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode */ } }
   const userColor = () => state.side === 'w' ? WHITE : BLACK;
-  const engineTurn = () => board.turn !== userColor();
+  // Edit mode: the engine is parked and both sides are moved by hand.
+  const engineTurn = () => !state.edit && board.turn !== userColor();
 
   // ---- board rendering -----------------------------------------------------------
   const boardEl = $('board'), cells = [];
@@ -37,7 +39,7 @@
   style.textContent = '.eye{fill:var(--d);stroke:none}.cut{stroke:var(--d);stroke-width:4;stroke-linecap:round}';
   document.head.appendChild(style);
   for (let i = 0; i < 64; i++) { const d = document.createElement('div'); d.className = 'sq'; boardEl.appendChild(d); cells.push(d); }
-  const flipped = () => (state.side === 'b') !== !!state.flip;
+  const flipped = () => !!state.blackBottom;
   const sqAt = i => { const r = i >> 3, c = i & 7; return flipped() ? r * 8 + (7 - c) : (7 - r) * 8 + c; };
 
   function render() {
@@ -57,8 +59,12 @@
     }
     const eng = 'HELLFIRE 0.3 Hybrid', you = 'You';
     const topIsWhite = flipped();
-    $('topName').textContent = (topIsWhite ? WHITE : BLACK) === userColor() ? you : eng;
-    $('botName').textContent = (topIsWhite ? BLACK : WHITE) === userColor() ? you : eng;
+    const label = col => state.edit ? (col === WHITE ? 'White' : 'Black') : col === userColor() ? you : eng;
+    $('topName').textContent = label(topIsWhite ? WHITE : BLACK);
+    $('botName').textContent = label(topIsWhite ? BLACK : WHITE);
+    $('bEdit').textContent = state.edit ? 'Edit: on' : 'Edit: off'; $('bEdit').classList.toggle('on', !!state.edit);
+    $('bGo').disabled = Engine.state !== 'ready' || thinking || st.over;
+    $('bGo').textContent = 'Make move (' + (board.turn === WHITE ? 'White' : 'Black') + ')';
     const cap = captured();
     $('topCap').textContent = topIsWhite ? cap.w : cap.b; $('botCap').textContent = topIsWhite ? cap.b : cap.w;
     renderMoves(); renderStatus(st); renderWhy();
@@ -92,6 +98,7 @@
     else if (Engine.state === 'error') msg = 'Engine failed to load: ' + (Engine.error || 'unknown error');
     else if (Engine.state !== 'ready') msg = 'Loading engines\u2026';
     else if (thinking) msg = 'HELLFIRE is thinking\u2026';
+    else if (state.edit) msg = (st.check ? 'Check. ' : '') + 'Edit mode: move either side. ' + (board.turn === WHITE ? 'White' : 'Black') + ' to move.';
     else msg = (st.check ? 'Check. ' : '') + 'Your move';
     if (toast) msg = toast;
     $('msg').textContent = msg;
@@ -117,21 +124,21 @@
     if (thinking) return state.moves.length > 0;
     const n = state.moves.length;
     if (!n) return false;
-    if (engineTurn()) return true;        // game ended on the user's move
+    if (state.edit || engineTurn()) return true;        // edit mode, or the game ended on the user's move
     return n >= 2;
   }
   function trimInfo() { for (const k of Object.keys(state.info)) if (+k > state.moves.length) delete state.info[k]; if (state.last && state.last.ply > state.moves.length) state.last = null; }
   function undo() {
     if (!canUndo()) return;
     token++; Engine.cancel();
-    let n = thinking || engineTurn() ? 1 : 2;
+    let n = thinking || state.edit || engineTurn() ? 1 : 2;
     thinking = false;
     while (n-- > 0 && state.moves.length) { board.pop(); state.moves.pop(); }
     sel = -1; targets = []; toast = ''; trimInfo(); save(); render(); maybeEngine();
   }
   function newGameQuiet(side) {
     token++; Engine.cancel(); Engine.newGame(); thinking = false;
-    state.side = side; state.flip = false; state.moves = []; state.info = {}; state.last = null; state.started = Date.now();
+    state.side = side; state.flip = false; state.edit = false; state.blackBottom = side === 'b'; state.moves = []; state.info = {}; state.last = null; state.started = Date.now();
     board = new Board(); sel = -1; targets = []; toast = '';
   }
   function newGame(side) { newGameQuiet(side); save(); render(); maybeEngine(); }
@@ -159,7 +166,7 @@
   function select(s) {
     sel = s; targets = board.legalMoves().filter(m => mFrom(m) === s).map(mTo); render();
   }
-  const interactive = () => Engine.state === 'ready' && !thinking && !engineTurn() && !board.status().over;
+  const interactive = () => (state.edit || Engine.state === 'ready') && !thinking && !engineTurn() && !board.status().over;
 
   // tap-to-move and drag-and-drop share one pointer handler
   let drag = null;
@@ -291,7 +298,19 @@
   $('bNew').onclick = () => open('sNew');
   $('sNew').querySelectorAll('[data-side]').forEach(b => b.onclick = () => { close($('sNew')); newGame(b.dataset.side); });
   $('bUndo').onclick = undo;
-  $('bFlip').onclick = () => { state.flip = !state.flip; save(); render(); };
+  $('bFlip').onclick = () => { state.blackBottom = !state.blackBottom; save(); render(); };
+  // Make move: the engine takes whichever side is to move now and keeps it; you play the other side.
+  function makeMove() {
+    if (Engine.state !== 'ready' || thinking || board.status().over) return;
+    state.edit = false; state.side = board.turn === WHITE ? 'b' : 'w';
+    sel = -1; targets = []; toast = ''; save(); render(); maybeEngine();
+  }
+  $('bGo').onclick = makeMove;
+  $('bEdit').onclick = () => {
+    if (!state.edit) { token++; Engine.cancel(); thinking = false; state.edit = true; }
+    else { state.edit = false; state.side = board.turn === WHITE ? 'w' : 'b'; } // leaving edit: you are the side to move
+    sel = -1; targets = []; toast = ''; save(); render(); maybeEngine();
+  };
   function syncSettings() {
     $('risk').value = state.risk; $('riskOut').textContent = state.risk;
     $('time').value = state.time; $('timeOut').textContent = state.time + ' s';
@@ -315,6 +334,8 @@
     try {
       const reg = await navigator.serviceWorker.register('sw.js');
       navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.type === 'cached') netStatus('offline ready \u2713', true); if (e.data && e.data.type === 'progress') netStatus('saving for offline ' + e.data.pct + '%'); });
+      const had = !!navigator.serviceWorker.controller; let reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !reloaded && !thinking) { reloaded = true; location.reload(); } });
       await navigator.serviceWorker.ready;
       const sw = reg.active || navigator.serviceWorker.controller;
       if (sw) sw.postMessage({ type: 'status' });
@@ -332,5 +353,5 @@
     for (const u of moves) { board.pushUci(u); state.moves.push(u); }
     save(); render(); maybeEngine();
   }
-  self.__hf = { loadGame, state, get board() { return board; }, Engine, play: u => play(parseUci(u)), newGame, undo, pgn, get thinking() { return thinking; } };
+  self.__hf = { makeMove, loadGame, state, get board() { return board; }, Engine, play: u => play(parseUci(u)), newGame, undo, pgn, get thinking() { return thinking; } };
 })();

@@ -1,6 +1,6 @@
 // HELLFIRE Mobile service worker: everything the app needs is stored on first visit,
 // after which the app loads and plays with no network at all.
-const VERSION = 'hellfire-mobile-1.0.0';
+const VERSION = 'hellfire-mobile-1.1.0';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'js/chess.js', 'js/selector.js', 'js/engines.js', 'js/app.js',
