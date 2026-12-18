@@ -1,0 +1,196 @@
+[Event "HELLFIRE 0.3 Scandi"]
+[Site "Cloud"]
+[Date "????.??.??"]
+[Round "?"]
+[White "HELLFIRE Hybrid"]
+[Black "Rodent IV default"]
+[Result "1-0"]
+[TimeControl "-"]
+[TestID "Hybrid-Scandi-W"]
+[BudgetMs "250"]
+[FocusPly "39"]
+
+1. e4 d5 2. exd5 Qxd5 3. Nc3 Qa5 4. d4 Nf6 5. Nf3 c6 6. Bc4 Bf5 7. Bd2 e6 8. Nd5 Qd8 9. Nxf6+ Qxf6 10. Qe2 Nd7 11. O-O-O { End of supplied line. HELLFIRE Hybrid plays White. } 11... Bd6 12. Bg5 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 12... Qg6 13. d5 { The d-pawn goes first. Once c6 takes, the rook can swing straight to d5. } 13... cxd5 14. Rxd5 Be7 15. Bxe7 exd5 16. Bxd5 Be6 17. Bd6 { The dark-squared bishop settles on d6. Its control of e7 and f8 will matter when the king has to run. } 17... Rd8 18. Bxb7 Qg4 19. Re1 { White places the last rook behind the queen. Watch the e-file open in two stages. } 19... Qa4 20. Qxe6+ { The queen clears the e-file and drags the f-pawn onto e6. The rook can now enter with tempo. The core had already found mate here. Passed both screens. Net cost after three plies 5 material units. After the offer, Berserk mate for attacker, Stockfish 15 mate for attacker. After six plies the deficit was 5 and Berserk scored mate for attacker. Berserk line 20...fxe6 21. Rxe6+ Kf7 22. Ng5+ Kg8 23. Re8+ Rxe8 24. Bd5+ Re6. } 20... fxe6 21. Rxe6+ Kf7 22. Ng5+ { The knight checks on g5 and also covers f7. The bishop on d6 rules out f8. } 22... Kg8 23. Re8+ { A second clearance. The rook draws its counterpart onto e8 and vacates e6, opening the diagonal from d5 to g8. Passed both screens. Net cost after three plies 5 material units. After the offer, Berserk mate for attacker, Stockfish 15 mate for attacker. Berserk line 23...Rxe8 24. Bd5+ Re6 25. Bxe6#. } 23... Rxe8 24. Bd5+ { The other bishop returns from b7. Black can interpose on e6 only once. } 24... Re6 25. Bxe6# 1-0
+
+[Event "HELLFIRE 0.3 Dragon"]
+[Site "Cloud"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Rodent IV default"]
+[Black "HELLFIRE Hybrid"]
+[Result "*"]
+[TimeControl "-"]
+[TestID "Hybrid-Dragon-B"]
+[BudgetMs "500"]
+[FocusPly "68"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 6. Be3 Bg7 7. f3 O-O 8. Qd2 Nc6 9. Bc4 Bd7 10. O-O-O Rc8 11. Bb3 Ne5 { End of supplied line. HELLFIRE Hybrid plays Black. } 12. Kb1 Nc4 13. Bxc4 Rxc4 14. Nce2 Qb8 15. c3 Rfc8 16. Nc2 b5 17. Bh6 a5 18. Bxg7 Kxg7 19. Ne3 R4c5 20. Nc1 Be6 21. Nd3 R5c7 22. Rc1 h5 23. h3 h4 24. Ng4 Nh5 25. Rhd1 Rh8 26. Qg5 f6 27. Qxh4 b4 28. Qe1 Qg8 29. cxb4 Bxa2+ { The bishop breaks the shelter with check, driving White into the corner. The a-pawn looks dangerous but can also become a target. } 30. Ka1 Rb7 31. bxa5 Bb3 { The bishop returns to b3. It now controls a2 and d5, squares that become critical once the a-file opens. } 32. a6 Ra7 33. Nb4 Qe8 34. Rc6 Qxc6 { The queen takes a rook and invites the b4 knight to leave the a6 pawn undefended. Both Stockfish and ABSURD proposed this move. The initial Stockfish choice already favored it. Passed both screens. Net cost after three plies 3 material units. After the offer, Berserk +68 cp, Stockfish 15 +86 cp. After six plies the deficit was 3 and Berserk scored +74 cp. Berserk line 35. Nxc6 Rxa6+ 36. Na5 Rha8 37. Rd5 Bxd5 38. b4 Bf7 39. Kb2. } 35. Nxc6 Rxa6+ { The first rook enters with check. The knight returns from c6 to a5 to block the file. } 36. Na5 Rha8 { The second rook arrives from h8. The queen has gone, but both rooks face the boxed-in king. After White gives up the d-rook, Black can also use the b-file. Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 37. Rd5 Bxd5 { The bishop that returned to b3 now takes the second rook. The material account has swung back. The game stops before a final result. Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 38. b4 Bf7 39. Qe3 Rb8 40. Qh6+ Kg8 41. Qd2 Rab6 42. Nh6+ Kf8 43. Nxf7 Rxb4 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. Play stopped at the limit. } *
+
+[Event "HELLFIRE 0.3 Slav"]
+[Site "Cloud"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Scout"]
+[Black "Rodent IV default"]
+[Result "1-0"]
+[TimeControl "-"]
+[TestID "Scout-Slav-W"]
+[BudgetMs "250"]
+[FocusPly "41"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 e6 5. e3 Nbd7 6. Bd3 dxc4 7. Bxc4 b5 8. Bd3 a6 9. e4 c5 10. e5 cxd4 11. Nxb5 axb5 12. exf6 { End of supplied line. Scout plays White. } 12... Qxf6 13. Bg5 Qxg5 14. Nxg5 Ra5 15. Rc1 Bb4+ 16. Kf1 Ke7 17. Bxh7 Bc5 18. b4 Bxb4 19. Qxd4 Ba3 20. Rc7 { White already has a queen against a material imbalance. The rook reaches the seventh rank and the knight on g5 eyes e6. } 20... f6 21. Nxe6 { A knight draws the king off e7. The queen can immediately enter on e4. Passed both screens. Net cost after three plies 2 material units. After the offer, Berserk +887 cp, Stockfish 15 +570 cp. After six plies the deficit was 4 and Berserk scored +920 cp. Berserk line 21...Kxe6 22. g4 Rxh7 23. Rxc8 Rh3 24. Re8+ Be7 25. Qe4+ Ne5. } 21... Kxe6 22. Qe4+ { Four consecutive turns with at least two attackers and elevated pressure. } 22... Ne5 23. Rxc8 { The rook removes the bishop on c8. After the recapture the queen checks from f5 before taking the last occupant of c8. Passed both screens. Net cost after three plies 2 material units. After the offer, Berserk +913 cp, Stockfish 15 +596 cp. Berserk line 23...Rxc8 24. Qf5+ Ke7 25. Qxc8 Bb4 26. Qc7+ Nd7 27. Qc2 Ra3. } 23... Rxc8 24. Qf5+ Ke7 25. Qxc8 Ra7 26. Ke2 Bd6 27. Rd1 Nc4 28. Bg6 { Quiet restriction. At most one flight square remains under the ring heuristic. } 28... f5 29. Kf1 Rc7 30. Qxf5 { Four consecutive turns with at least two attackers and elevated pressure. } 30... Rc5 31. Qf7+ Kd8 32. Bf5 { Quiet restriction. At most one flight square remains under the ring heuristic. } 32... Rxf5 33. Qxf5 Ke7 34. Qg5+ Kf7 35. Qxb5 Kf6 36. Qxc4 Be5 37. f4 Kf5 38. fxe5 g6 39. Qf7+ Kg5 40. Rd6 { Four consecutive turns with at least two attackers and elevated pressure. } 40... Kh4 41. Rxg6 { The rook drives the king along the h-file. The queen will finish on h7. } 41... Kh5 42. Qh7# 1-0
+
+[Event "HELLFIRE 0.3 Italian"]
+[Site "Cloud"]
+[Date "????.??.??"]
+[Round "?"]
+[White "HELLFIRE Hunter"]
+[Black "Rodent IV default"]
+[Result "1-0"]
+[TimeControl "-"]
+[TestID "Hunter-Italian-W"]
+[BudgetMs "250"]
+[FocusPly "75"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. O-O O-O 7. Re1 a6 8. Bb3 Ba7 9. Nbd2 h6 10. Nf1 Re8 { End of supplied line. HELLFIRE Hunter plays White. } 11. Be3 Be6 12. Bxa7 Bxb3 13. Qxb3 Rxa7 14. Ng3 a5 15. Nf5 a4 16. Qc4 Qd7 17. d4 Nxe4 18. Nxh6+ { The knight tears out h6, but the two shallow judges disagree at the qualification boundary. The later mate cannot justify counting this automatically. Failed the joint screen. Net cost after three plies 2 material units. After the offer, Berserk -100 cp, Stockfish 15 -105 cp. Berserk line 18...gxh6 19. d5 Nxf2 20. Qh4 Ne7 21. Qxf2 Raa8 22. Re4 f5. } 18... gxh6 19. d5 Ng5 20. Nxg5 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 20... hxg5 21. dxc6 bxc6 22. Re3 { First the lift. From e3 the rook can transfer to g3 without committing the queen. } 22... Qe6 23. Qxc6 Rb8 24. Rg3 { The rook arrives on the open flank. Watch both white rooks change files while the black king loses its cover. } 24... f6 25. Qe4 c5 26. Rd1 Rxb2 27. h4 Rg7 28. Rgd3 Rd7 29. Qa8+ Kf7 30. hxg5 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 30... fxg5 31. Rf3+ { The rook on d3 now checks from f3. The black king is driven towards the attacking pawns. } 31... Kg6 32. Rh3 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 32... e4 33. Qf8 { Quiet restriction. At most one flight square remains under the ring heuristic. } 33... Qf7 34. Rxd6+ Kf5 35. Qc8 Rb1+ 36. Kh2 Rb8 37. Qxc5+ Kf4 38. Rf3+ { The rook invites the e4-pawn onto f3. Vacating e4 clears the line from d4 to f4 for the queen. Passed both screens. Net cost after three plies 5 material units. After the offer, Berserk mate for attacker, Stockfish 15 mate for attacker. Berserk line 38...exf3 39. Qd4+ Kf5 40. g4#. } 38... exf3 39. Qd4+ Kf5 40. g4# { The g-pawn delivers mate to a king that started the chase on g8. Four consecutive turns with at least two attackers and elevated pressure. } 1-0
+
+[Event "HELLFIRE 0.3 Italian"]
+[Site "Cloud"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Rodent IV default"]
+[Black "HELLFIRE Gambler"]
+[Result "*"]
+[TimeControl "-"]
+[TestID "Gambler-Italian-B"]
+[BudgetMs "250"]
+[FocusPly "40"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. O-O O-O 7. Re1 a6 8. Bb3 Ba7 9. Nbd2 h6 10. Nf1 Re8 { End of supplied line. HELLFIRE Gambler plays Black. } 11. Be3 Be6 12. Bxa7 Rxa7 13. Bxe6 fxe6 14. Ne3 Ra8 15. h3 a5 16. Qc2 Nh5 17. d4 Nf4 18. dxe5 Rf8 { The rook comes to f8 while the white d-pawn is still a serious threat. This is the preparation for the break on f3. } 19. exd6 Nxh3+ 20. Kh2 Rxf3 { The rook removes the f3 knight. The g-pawn recaptures and the queen gains access to h4. Passed both screens. Net cost after three plies 2 material units. After the offer, Berserk +259 cp, Stockfish 15 +330 cp. After six plies the deficit was 2 and Berserk scored +356 cp. Berserk line 21. gxf3 Qh4 22. Ng2 Qh5 23. Kg3 Rf8 24. f4 Nxf4 25. Nxf4. } 21. gxf3 Qh4 22. Ng2 Qh5 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 23. Kg3 Rf8 { The second rook joins on the same file as its predecessor. The white king has reached g3. Four consecutive turns with at least two attackers and elevated pressure. } 24. f4 Nxf4 { The knight goes too. After the exchange the queen enters on g5, then takes on f4 with check. Treat these two investments as a single attack. Passed both screens. Net cost after three plies 2 material units. After the offer, Berserk +375 cp, Stockfish 15 +371 cp. Berserk line 25. Nxf4 Qg5+ 26. Kf3 Rxf4+ 27. Ke2 Qg4+ 28. f3 Rxf3 29. dxc7. } 25. Nxf4 Qg5+ 26. Kf3 Qxf4+ 27. Ke2 Qg4+ 28. Kd3 Ne5+ { The king is already on d3. Black has maintained the chase across the board, though the recorded game ends before a result. } 29. Kd4 cxd6 30. Qe2 Rf3 { Quiet restriction. At most one flight square remains under the ring heuristic. } 31. Rad1 a4 32. Qb5 Qg2 33. Re2 a3 34. Qe8+ Kh7 35. Qxe6 Rf6 36. Qb3 Rf4 37. Qxa3 Qf3 { Quiet restriction. At most one flight square remains under the ring heuristic. } 38. Rdd2 Rf6 39. Qa8 h5 40. Qxb7 h4 41. Re3 Qh1 { Shallow warning. Berserk preferred 41...Qh5 42. c4 Nf3+ 43. Rxf3 Qc5+ 44. Kd3 Rxf3+ 45. Kc2. } 42. Kd5 Qf1 { Play stopped at the limit. } *
+
+[Event "HELLFIRE 0.3 Slav"]
+[Site "Cloud"]
+[Date "????.??.??"]
+[Round "?"]
+[White "HELLFIRE Hybrid"]
+[Black "Rodent IV default"]
+[Result "*"]
+[TimeControl "-"]
+[TestID "Hybrid-Slav-W"]
+[BudgetMs "250"]
+[FocusPly "51"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 e6 5. e3 Nbd7 6. Bd3 dxc4 7. Bxc4 b5 8. Bd3 a6 9. e4 c5 10. e5 cxd4 11. Nxb5 axb5 12. exf6 { End of supplied line. HELLFIRE Hybrid plays White. } 12... Bb4+ 13. Bd2 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 13... Bxd2+ 14. Qxd2 Qxf6 15. Bxb5 e5 16. Qb4 { Quiet restriction. At most one flight square remains under the ring heuristic. } 16... Ba6 17. O-O Bxb5 18. Qxb5 Rb8 19. Qa4 Kd8 20. Rac1 Rxb2 21. Qa3 { Shallow warning. Berserk preferred 21. Nd2 Rxd2 22. Qa5+ Ke7 23. Qxd2 Qd6 24. a4 Re8 25. a5. } 21... Rb6 22. Qa5 Qd6 23. Ng5 Ke7 24. f4 Ra6 25. fxe5 Nxe5 26. Rxf7+ { The first rook draws the e5 knight to f7. The second rook can now enter via c7 and take the knight with check. Passed both screens. Net cost after three plies 4 material units. After the offer, Berserk +346 cp, Stockfish 15 +44 cp. After six plies the deficit was 1 and Berserk scored +404 cp. Berserk line 26...Nxf7 27. Rc7+ Kf8 28. Rxf7+ Ke8 29. Qb5+ Kd8 30. Rb7 Qc6. } 26... Nxf7 27. Rc7+ Kf8 28. Rxf7+ { The king has to keep moving. The partial recovery comes two turns after the initial investment. Four consecutive turns with at least two attackers and elevated pressure. } 28... Ke8 29. Qf5 Qc6 30. h3 Rg8 31. Qe5+ Kd8 32. Ne4 Re8 33. Qxd4+ Kc8 34. Nc5 Rxa2 35. Rxg7 Rd8 36. Qg4+ { Black has travelled from e7 via the back rank to c8. The rook now raids g7. Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 36... Kb8 37. Qb4+ Ka8 38. Kh2 Qd6+ 39. Rg3 Qc6 40. Kg1 Rc8 41. Ra3+ Rxa3 42. Qxa3+ Kb8 43. Qb4+ Kc7 44. Qf4+ { Play stopped at the limit. } *
+
+[Event "HELLFIRE 0.3 Najdorf"]
+[Site "Cloud"]
+[Date "????.??.??"]
+[Round "?"]
+[White "HELLFIRE Hybrid"]
+[Black "Rodent IV default"]
+[Result "1/2-1/2"]
+[TimeControl "-"]
+[TestID "Hybrid-Najdorf-W"]
+[BudgetMs "250"]
+[FocusPly "53"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Be3 e5 7. Nb3 Be6 8. f3 Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. g4 b5 { End of supplied line. HELLFIRE Hybrid plays White. } 12. g5 Nh5 13. Kb1 Qc7 14. Nd5 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 14... Bxd5 15. exd5 Nb6 16. Na5 Nxd5 17. Qxd5 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 17... Qxa5 18. f4 Nxf4 19. Bxf4 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 19... exf4 20. Bd3 Rae8 21. h4 Qb4 22. h5 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 22... Bd8 23. Qf5 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 23... g6 24. hxg6 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 24... fxg6 25. Qd5+ Kg7 26. c3 Qc5 27. Rxh7+ { An instructive near miss. Both judges chose this rook sacrifice, but Stockfish 15 put the resulting position below the absolute safety floor. The game ends in repetition. Failed the joint screen. Net cost after three plies 4 material units. After the offer, Berserk -54 cp, Stockfish 15 -139 cp. Berserk line 27...Kxh7 28. Qh1+ Kg8 29. Bxg6 Qc7 30. Bc2 Re6 31. Bb3 Qh7+. } 27... Kxh7 28. Qh1+ { The queen takes over the h-file from the rook. The remaining rook joins on move 32. } 28... Kg8 29. Bxg6 Re7 30. Bc2 Qb6 31. Qh5 { Quiet restriction. At most one flight square remains under the ring heuristic. } 31... d5 32. Rh1 Qe6 33. c4 { Passed both screens. Net cost after three plies 1 material units. After the offer, Berserk +0 cp, Stockfish 15 +0 cp. After six plies the deficit was 1 and Berserk scored +0 cp. Berserk line 33...dxc4 34. Bg6 Qe5 35. Bh7+ Kh8 36. Be4+ Kg8. } 33... dxc4 34. Qh8+ Kf7 35. Qh5+ Kg8 36. Qh8+ Kf7 37. Qh5+ Kg8 38. Qh8+ Kf7 39. Qh5+ Kg8 40. Qh8+ Kf7 41. Qh5+ Kg8 1/2-1/2
+
+[Event "HELLFIRE 0.3 Slav"]
+[Site "Cloud"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Rodent IV default"]
+[Black "HELLFIRE Hybrid"]
+[Result "*"]
+[TimeControl "-"]
+[TestID "Hybrid-Slav-B"]
+[BudgetMs "250"]
+[FocusPly "64"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 e6 5. e3 Nbd7 6. Bd3 dxc4 7. Bxc4 b5 8. Bd3 a6 9. e4 c5 10. e5 cxd4 11. Nxb5 axb5 12. exf6 { End of supplied line. HELLFIRE Hybrid plays Black. } 12... Nxf6 13. Bxb5+ Bd7 14. Bxd7+ Qxd7 15. Qxd4 Qb5 16. a4 Bb4+ { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 17. Bd2 Bxd2+ 18. Nxd2 Qa6 19. Qc4 Qa5 20. Qc3 Qa6 21. b4 Rc8 22. Qb2 Qd3 23. Ra3 Rc2 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 24. Rxd3 Rxb2 25. b5 Ke7 26. Nc4 Ra2 27. Ne5 Nd5 28. a5 Rb2 29. b6 f6 30. Nc4 Rb4 31. Nd2 Ra8 32. Nb3 Nxb6 { The knight eliminates a dangerous passed pawn and provokes axb6. The two rooks then attack the knight on b3. This is compensation in an endgame, with little king hunting. Passed both screens. Net cost after three plies 2 material units. After the offer, Berserk +0 cp, Stockfish 15 +0 cp. After six plies the deficit was 4 and Berserk scored +1 cp. Berserk line 33. O-O Nd5 34. Ra1 Ra6 35. g3 g5 36. Nc5 Rc6 37. Nb3. } 33. axb6 Ra3 34. Kd2 Rbxb3 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 35. Rxb3 Rxb3 36. Rc1 Rb2+ 37. Ke3 e5 38. Rc7+ Ke6 39. b7 g5 40. Rxh7 f5 { Four consecutive turns with at least two attackers and elevated pressure. } 41. g3 g4 { Quiet restriction. At most one flight square remains under the ring heuristic. } 42. f4 gxf3 43. Kxf3 Kf6 44. h4 { Play stopped at the limit. } *
+
+[Event "HELLFIRE 0.3 Italian"]
+[Site "Cloud"]
+[Date "????.??.??"]
+[Round "?"]
+[White "HELLFIRE Hybrid + Maia"]
+[Black "Rodent IV default"]
+[Result "*"]
+[TimeControl "-"]
+[TestID "Hybrid_M-Italian-W"]
+[BudgetMs "250"]
+[FocusPly "67"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. O-O O-O 7. Re1 a6 8. Bb3 Ba7 9. Nbd2 h6 10. Nf1 Re8 { End of supplied line. HELLFIRE Hybrid + Maia plays White. } 11. h3 Be6 12. Be3 d5 13. exd5 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 13... Bxd5 14. Ng3 Bxe3 15. Rxe3 Qd7 16. Ba4 b5 17. Bc2 Rad8 18. Qd2 Bxf3 19. Rxf3 Nd5 20. Re1 b4 21. Nh5 Re6 22. Re4 Rg6 23. Bb3 f5 24. Re1 f4 25. d4 Rg5 26. dxe5 Nxe5 27. Rxe5 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 27... Rxe5 28. Nxf4 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 28... c6 29. Ng6 Rg5 30. Qd3 Re8 31. h4 Rg4 32. g3 { Four consecutive turns with at least two attackers and elevated pressure. } 32... bxc3 33. bxc3 Rge4 34. Qxe4 { Failed queen investment. The knight on g6 and the rook entry on f8 look dangerous, but both judges preferred Nf4. The short search never evaluated a Maia reply here. Failed the joint screen. Net cost after three plies 4 material units. After the offer, Berserk -124 cp, Stockfish 15 -158 cp. Berserk line 34...Rxe4 35. Rf8+ Kh7 36. h5 Qe8 37. Kg2 Qxf8 38. Nxf8+ Kg8. } 34... Rxe4 35. Rf8+ Kh7 { The king escapes to h7. The pawn push on h5 does not force mate. } 36. h5 { Quiet restriction. At most one flight square remains under the ring heuristic. } 36... Re1+ 37. Kg2 Re8 38. Bc2 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 38... Ne3+ 39. fxe3 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 39... Qd2+ 40. Rf2 Qd5+ 41. Kg1 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 41... Qc5 42. e4 Qxc3 { Play stopped at the limit. } *
+
+[Event "HELLFIRE 0.3 Slav"]
+[Site "Cloud"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Rodent IV default"]
+[Black "HELLFIRE 0.2"]
+[Result "*"]
+[TimeControl "-"]
+[TestID "V02-Slav-B"]
+[BudgetMs "250"]
+[FocusPly "68"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 e6 5. e3 Nbd7 6. Bd3 dxc4 7. Bxc4 b5 8. Bd3 a6 9. e4 c5 10. e5 cxd4 11. Nxb5 axb5 12. exf6 { End of supplied line. HELLFIRE 0.2 plays Black. } 12... gxf6 13. Nxd4 Qb6 14. Be3 Bb4+ 15. Kf1 Bc5 16. Be2 b4 17. Nb5 Ba6 18. a4 bxa3 19. Nxa3 Ke7 20. Bxa6 Qxa6+ 21. Kg1 Bxe3 22. fxe3 Rhg8 23. Qc2 Qb6 24. Qe2 Ne5 25. Rc1 Ra4 26. Rc3 Rf4 27. g3 Rg5 28. Nc2 Rfg4 29. Nd4 Kf8 30. Qc2 Kg7 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 31. Qg2 Qb4 32. Qc2 h5 33. Qf2 Qd6 34. Qd2 Rxg3+ { The older selector found a rook and knight sequence. Both judges already gave Black a large advantage before the first sacrifice. Passed both screens. Net cost after three plies 4 material units. After the offer, Berserk +963 cp, Stockfish 15 +606 cp. After six plies the deficit was 6 and Berserk scored +1151 cp. Berserk line 35. Kf1 Qa6+ 36. Qe2 Qa1+ 37. Qe1 Rg1+ 38. Rxg1 Rxg1+ 39. Kxg1. } 35. hxg3 Nf3+ { Passed both screens. Net cost after three plies 2 material units. After the offer, Berserk +1082 cp, Stockfish 15 +643 cp. Berserk line 36. Kf1 Nxd2+ 37. Ke2 Ne4 38. Kd3 Qxg3 39. Rhc1 Qe5 40. Rc6. } 36. Nxf3 Qxg3+ 37. Kf1 Qxf3+ 38. Qf2 Qd1+ 39. Qe1 Qf3+ 40. Qf2 Qxh1+ { Four consecutive turns with at least two attackers and elevated pressure. } 41. Ke2 Rg2 42. Rc4 Rxf2+ 43. Kxf2 e5 44. Ke2 { Play stopped at the limit. } *
+
+[Event "HELLFIRE 0.3 Italian"]
+[Site "Cloud"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Rodent IV default"]
+[Black "Patricia"]
+[Result "*"]
+[TimeControl "-"]
+[TestID "Patricia-Italian-B"]
+[BudgetMs "250"]
+[FocusPly "48"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. O-O O-O 7. Re1 a6 8. Bb3 Ba7 9. Nbd2 h6 10. Nf1 Re8 { End of supplied line. Patricia plays Black. } 11. Be3 Bxe3 12. Nxe3 Rb8 13. h3 Ne7 14. Nh4 Be6 15. Bxe6 fxe6 16. Qe2 Nc6 17. Ng4 Rf8 18. b4 Nxg4 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 19. Qxg4 Qe8 20. a4 Rf4 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 21. Qg3 Qh5 22. Nf3 Rbf8 23. b5 Na5 24. Reb1 Rxf3 { Compare Gambler in the same opening. Both attack f3 with a rook, but check the king positions and the supporting pieces. Passed both screens. Net cost after three plies 2 material units. After the offer, Berserk +343 cp, Stockfish 15 +308 cp. After six plies the deficit was 2 and Berserk scored +584 cp. Berserk line 25. gxf3 Rf6 26. Kh2 Rg6 27. Qxg6 Qxg6 28. bxa6 bxa6 29. Rb8+. } 25. gxf3 Rf6 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 26. bxa6 bxa6 27. Qh2 Rg6+ 28. Kf1 Qxf3 29. Rd1 Nb3 30. Rab1 Kh7 31. c4 a5 { Four consecutive turns with at least two attackers and elevated pressure. } 32. c5 d5 33. exd5 exd5 34. c6 e4 35. dxe4 d4 36. Qf4 Qxf4 37. Rxb3 Rf6 38. f3 Qh2 39. Rd2 Qxd2 40. Rd3 Qxd3+ 41. Kg1 Rg6+ 42. Kf2 Qe3+ { Play stopped at the limit. } *
+
+[Event "HELLFIRE 0.3 Slav"]
+[Site "Cloud"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Rodent IV default"]
+[Black "ABSURD"]
+[Result "0-1"]
+[TimeControl "-"]
+[TestID "ABSURD-Slav-B"]
+[BudgetMs "250"]
+[FocusPly "68"]
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 e6 5. e3 Nbd7 6. Bd3 dxc4 7. Bxc4 b5 8. Bd3 a6 9. e4 c5 10. e5 cxd4 11. Nxb5 axb5 12. exf6 { End of supplied line. ABSURD plays Black. } 12... gxf6 13. Nxd4 Bb7 14. O-O Rg8 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 15. Nf3 Qb6 16. Be3 Bc5 17. Qe2 Ne5 18. Bxb5+ Ke7 19. Ne1 Rxg2+ { Failed the joint screen. Net cost after three plies 1 material units. After the offer, Berserk +14 cp, Stockfish 15 +33 cp. Berserk line 20. Nxg2 Bxe3 21. Qxe3 Nf3+ 22. Kh1 Qxb5 23. Rac1 Kf8 24. Qh6+. } 20. Nxg2 Bxe3 21. fxe3 Rg8 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 22. Rf2 Ng4 23. Qd3 Nxf2 24. Qa3+ Kd8 25. Bf1 Nh3+ { Four consecutive turns with at least two attackers and elevated pressure. } 26. Kh1 Qc6 27. Rd1+ Ke8 28. Rd2 Qc1 29. Qd3 Kf8 30. Rc2 Qa1 31. e4 Rg5 32. a4 Kg7 33. Qe2 Bxe4 34. Rd2 Rxg2 { Passed both screens. Net cost after three plies 2 material units. After the offer, Berserk +1261 cp, Stockfish 15 +593 cp. Berserk line 35. Qxg2+ Kf8 36. Rf2 Nxf2+ 37. Kg1 Bxg2 38. Kxg2 Ng4 39. Be2. } 35. Qxg2+ Kh6 36. Rf2 Nxf2+ 37. Kg1 Bxg2 38. Kxg2 Qe1 39. Bb5 Ng4 40. Be2 Qxe2+ { Four consecutive turns with at least two attackers and elevated pressure. } 41. Kg3 Kh5 42. h4 Qf2+ 43. Kh3 Qf3# 0-1
+
+[Event "HELLFIRE 0.3 Sveshnikov"]
+[Site "Cloud"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Rodent IV default"]
+[Black "HELLFIRE Portable"]
+[Result "*"]
+[TimeControl "-"]
+[TestID "Portable-Sveshnikov-B"]
+[BudgetMs "250"]
+[FocusPly "58"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 e5 6. Ndb5 d6 7. Bg5 a6 8. Na3 b5 9. Nd5 Be7 10. Bxf6 Bxf6 11. c3 O-O { End of supplied line. HELLFIRE Portable plays Black. } 12. Bd3 Bg5 13. Nc2 g6 14. a4 bxa4 15. Nce3 Ne7 16. Rxa4 Bb7 17. O-O Nxd5 18. Nxd5 Bxd5 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 19. exd5 a5 20. Qe2 Rb8 21. Rfa1 Qb6 22. R1a2 Bd8 23. Rxa5 Qxa5 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 24. Rxa5 Bxa5 25. b4 Bb6 26. g4 Ra8 27. Be4 Ra1+ { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 28. Kg2 Rc8 29. Qb5 Bxf2 { Passed both screens. Net cost after three plies 2 material units. After the offer, Berserk +0 cp, Stockfish 15 +0 cp. After six plies the deficit was 1 and Berserk scored -66 cp. Berserk line 30. Kxf2 Rxc3 31. Ke2 Kg7 32. Qb6 Raa3 33. Kd1 Rc4 34. Bb1. } 30. Kxf2 Ra2+ { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 31. Ke1 Rxc3 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 32. Kd1 Kg7 33. Bd3 Rxh2 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 34. Qa6 h6 35. Be2 Re3 36. Bf1 Rb3 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 37. Kc1 Rc3+ 38. Kd1 Rb3 39. Kc1 Rf3 40. Bc4 Rg3 41. Be2 Rgg2 42. Kd2 Rxe2+ 43. Kc3 Rc2+ { Play stopped at the limit. } *
+
+[Event "HELLFIRE 0.3 Italian"]
+[Site "Cloud"]
+[Date "????.??.??"]
+[Round "?"]
+[White "HELLFIRE Branch"]
+[Black "Rodent IV default"]
+[Result "1-0"]
+[TimeControl "-"]
+[TestID "Branch-Italian-W"]
+[BudgetMs "250"]
+[FocusPly "73"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. O-O O-O 7. Re1 a6 8. Bb3 Ba7 9. Nbd2 h6 10. Nf1 Re8 { End of supplied line. HELLFIRE Branch plays White. } 11. Be3 Be6 12. Bxa7 Bxb3 13. Qxb3 Rxa7 14. Ng3 a5 15. Rad1 a4 16. Qc2 Ra6 17. d4 Qc8 18. Qd2 Qd7 19. h3 Rb6 20. Re2 exd4 21. cxd4 Nb4 22. d5 Nxa2 23. Nd4 Nb4 24. Ndf5 { Only one of the top four defenses stayed within 60 cp. The next cost at least a pawn in the shallow search. } 24... Re5 25. Qf4 Kh7 26. Nxh6 Nfxd5 27. exd5 Rxe2 28. Nhf5 { Shallow warning. Berserk preferred 28. Nxe2 gxh6 29. Ng3 Qe7 30. Rd4 Qe5 31. Qxf7+ Qg7 32. Qf5+. } 28... Qe8 29. Qg5 { Four consecutive turns with at least two attackers and elevated pressure. } 29... Qe5 30. Nxe2 Qf6 31. Qh5+ Kg8 32. Neg3 Nc2 33. Ne4 Qe5 34. Qg5 Kf8 35. Qd8+ Qe8 36. Qh4 Kg8 37. Nf6+ { Passed both screens. Net cost after three plies 3 material units. After the offer, Berserk mate for attacker, Stockfish 15 mate for attacker. Berserk line 37...gxf6 38. Qg4+ Kh7 39. Qg7#. } 37... gxf6 38. Qg3+ Kh7 39. Qg7# 1-0
+

@@ -1,0 +1,126 @@
+diff -ru /tmp/rodent-iv-master/sources/src/eval.cpp sources/src/eval.cpp
+--- /tmp/rodent-iv-master/sources/src/eval.cpp	2026-12-10 11:22:33.000000000 +0000
++++ sources/src/eval.cpp	2026-12-18 15:51:19.999851377 +0000
+@@ -24,6 +24,35 @@
+ 
+ //#define DEBUG_EVAL_HASH
+ 
++// HELLFIRE 0.3, modified Rodent IV, December 2026.
++// Discount a fraction of the existing deficit only when ring control,
++// restricted flights and superior useful mobility survive to this node.
++static int fireBalance(POS *p, eData *e, eColor us) {
++    const eColor them = ~us;
++    const int king = p->KingSq(them);
++    const U64 ring = BB.KingAttacks(king);
++    const U64 own = e->GetNbrqAttacks(us) | e->pawnTakes[us];
++    const U64 theirs = e->GetNbrqAttacks(them) | e->pawnTakes[them];
++    const int reach = PopCnt(ring & own);
++    const int flights = PopCnt(ring & ~own & ~p->mClBb[them]);
++    const int holes = Max(0, 3 - PopCnt(ring & p->Pawns(them)));
++    const int mobile = PopCnt(own & ~p->mClBb[us] & ~e->pawnTakes[them])
++                     - PopCnt(theirs & ~p->mClBb[them] & ~e->pawnTakes[us]);
++    const int shieldBreak = Min(3, them == WC ? Rank(king) : 7-Rank(king));
++    const int space = PopCnt(own & Mask.away[us] & ~theirs);
++    int strength = 4*reach + 2*space + Max(-10,Min(12,mobile));
++    if (reach >= 2) strength += 5*holes + 5*shieldBreak + 6*Max(0,3-flights);
++    if (!p->MajorCount(us) || p->PieceCount(us)<2) return 0;
++    auto units = [p](eColor sd) {
++        return p->mCnt[sd][P] + 3*p->MinorCount(sd)
++             + 5*p->mCnt[sd][R] + 9*p->mCnt[sd][Q];
++    };
++    int debt = Min(9,Max(0,units(them)-units(us)));
++    int credit = reach>=2 && strength>28 && mobile>=0
++               ? Min(260, debt*Min(52,strength-22)) : 0;
++    return strength + credit;
++}
++
+ int cEngine::Evaluate(POS *p, eData *e) {
+ 
+     // Try retrieving score from per-thread eval hashtable
+@@ -188,6 +217,11 @@
+     if (minorBalance == 1 && majorBalance == -1)
+         score -= V(A_EXC);
+ 
++    // HELLFIRE: position-dependent asymmetric terms, before draw scaling.
++    const eColor us = Par.programSide;
++    int bonus = 2*fireBalance(p,e,us) - fireBalance(p,e,~us);
++    score += us==WC ? bonus : -bonus;
++
+     // Weakening: add pseudo-random value to eval score
+ 
+     if (Par.evalBlur) {
+diff -ru /tmp/rodent-iv-master/sources/src/main.cpp sources/src/main.cpp
+--- /tmp/rodent-iv-master/sources/src/main.cpp	2026-12-10 11:22:33.000000000 +0000
++++ sources/src/main.cpp	2026-12-18 15:51:20.000656453 +0000
+@@ -39,7 +39,7 @@
+ void PrintVersion() {
+     std::string OutStr;
+ 
+-    OutStr = "id name Rodent IV 0.33";
++    OutStr = "id name HELLFIRE Scout 0.3 (Rodent IV 0.33 derivative)";
+ 
+ #if defined(DEBUG)
+ 
+diff -ru /tmp/rodent-iv-master/sources/src/search.cpp sources/src/search.cpp
+--- /tmp/rodent-iv-master/sources/src/search.cpp	2026-12-10 11:22:33.000000000 +0000
++++ sources/src/search.cpp	2026-12-18 15:51:20.000523023 +0000
+@@ -998,6 +998,14 @@
+         // SET NEW SEARCH DEPTH
+ 
+         newDepth = depth - 1;
++        // HELLFIRE: preserve close-range moves, including quiet ones.
++        // Extend once only in the first three plies on our side.
++        const bool contact = ~p->mSide == Par.programSide &&
++            Dist.metric[Tsq(move)][p->KingSq(p->mSide)] <= 2 &&
++            p->MajorCount(~p->mSide)>0;
++        if (contact && ply<=2 && depth>=4 && !p->InCheck() &&
++            Dist.metric[Tsq(move)][p->KingSq(p->mSide)]==1)
++            ++newDepth;
+ 
+         // EXTENSIONS
+         // please note they behave in an unusual way: if there are
+@@ -1043,7 +1051,7 @@
+ 
+         // FUTILITY PRUNING
+ 
+-        if (flagFutility
++        if (!contact && flagFutility
+         && !p->InCheck()
+         && moveHistScore < Par.histLimit
+         && (moveType == MV_NORMAL)
+@@ -1059,7 +1067,7 @@
+             { 0, 5, 6, 9, 15, 23, 32, 42, 54, 68, 83 }
+         };
+ 
+-        if (flagPrunableNode
++        if (!contact && flagPrunableNode
+         && Par.searchSkill > 5
+         && depth <= 10
+         && quietTried > lmpTable[improving][depth]
+@@ -1072,7 +1080,7 @@
+ 
+         // SEE pruning of bad captures
+ 
+-        if (flagPrunableNode
++        if (!contact && flagPrunableNode
+         && (moveType == MV_BADCAPT)
+         && !p->InCheck()
+         && depth <= 3
+@@ -1089,7 +1097,7 @@
+ 
+         reduction = 0;
+ 
+-        if (depth > 2
++        if (!contact && depth > 2
+         && Par.searchSkill > 2
+         && movesTried > 3
+         && msLmrSize[isPv][depth][movesTried] > 0
+@@ -1114,7 +1122,7 @@
+ 
+         // LMR 2: MARGINAL REDUCTION OF BAD CAPTURES
+ 
+-        if (depth > 2
++        if (!contact && depth > 2
+         && Par.searchSkill > 8
+         && movesTried > 6
+         && !flagInCheck
