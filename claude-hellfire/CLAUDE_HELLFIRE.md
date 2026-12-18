@@ -85,10 +85,9 @@ Maia: Claude Hellfire doesn't call Maia. Your existing Maia 79M CUDA setup is un
 4. Tune HF_KingHunt and HF_TheirAttack with SPSA, using an objective that combines EAS score with an Elo floor.
 5. Use Maia as a human-reply predictor in the selector to make traps.
 
-## Files
-- `Claude_Hellfire.exe` — Windows build
-- `source/hellfire-src.tar.gz` — full source including the nets. Build with `make build`, or with mingw `x86_64-w64-mingw32-g++-posix src/patricia.cpp src/fathom/src/tbprobe.c -O3 -march=x86-64-v3 -std=c++20 -ffast-math -static -pthread -o Claude_Hellfire.exe`
-- `Claude_Hellfire_games_annotated.pgn` — 24 benchmark games with Stockfish-verified sacrifice annotations
-- `benchmark/` — match runner, metrics script, raw PGNs and JSON
+## Files (in this folder)
+- `Claude_Hellfire.exe` — Windows build (AVX2); checksum in `SHA256SUMS`
+- `engine/` — full source including the NNUE nets. `src/hellfire.h` is the attacking layer. Build with `make build`, or with mingw: `x86_64-w64-mingw32-g++-posix src/patricia.cpp src/fathom/src/tbprobe.c -O3 -march=x86-64-v3 -std=c++20 -ffast-math -static -pthread -o Claude_Hellfire.exe`
+- `benchmark/` — match runner, metrics script, raw PGNs and JSON, and `Claude_Hellfire_games_annotated.pgn`
 
 License: GPL-3.0 (inherited from Patricia).
