@@ -1,0 +1,336 @@
+// HELLFIRE Mobile interface: board, game state, autosave, settings, PGN.
+(function () {
+  'use strict';
+  const C = self.HFChess, Engine = self.HFEngine;
+  const { Board, WHITE, BLACK, PAWN, KING, uci, parseUci, mFrom, mTo, mPromo, mv, typeOf, colorOf, rankOf, fileOf, sqName } = C;
+  const VERSION = '1.0.0';
+  const KEY = 'hellfire-mobile-v1';
+  const $ = id => document.getElementById(id);
+  const LETTER = ' pnbrqk';
+
+  // ---- state ---------------------------------------------------------------------
+  const state = { side: 'w', risk: 250, time: 5, showEval: true, flip: false, moves: [], info: {}, last: null, started: Date.now() };
+  let board = new Board(), sel = -1, targets = [], thinking = false, token = 0, thinkStart = 0, thinkSecs = 0, pendingPromo = null, toast = '';
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY); if (!raw) return;
+      const s = JSON.parse(raw);
+      for (const k of ['side', 'risk', 'time', 'showEval', 'flip', 'info', 'last', 'started']) if (k in s) state[k] = s[k];
+      state.risk = Math.min(400, Math.max(55, +state.risk || 250)); state.time = Math.min(30, Math.max(1, +state.time || 5));
+      const b = new Board();
+      for (const u of s.moves || []) { try { b.pushUci(u); state.moves.push(u); } catch (e) { break; } }
+      board = b;
+    } catch (e) { /* storage unavailable or corrupt: start fresh */ }
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode */ } }
+  const userColor = () => state.side === 'w' ? WHITE : BLACK;
+  const engineTurn = () => board.turn !== userColor();
+
+  // ---- board rendering -----------------------------------------------------------
+  const boardEl = $('board'), cells = [];
+  function pieceSvg(code) {
+    const col = colorOf(code) === WHITE ? '#fbf6ee' : '#2b211c', line = colorOf(code) === WHITE ? '#1c1512' : '#0b0806', det = colorOf(code) === WHITE ? '#1c1512' : '#eadbcb';
+    return `<svg viewBox="0 0 100 100" style="fill:${col};stroke:${line};stroke-width:3.2;stroke-linejoin:round;--d:${det}"><use href="#pc-${LETTER[typeOf(code)]}"/></svg>`;
+  }
+  const style = document.createElement('style');
+  style.textContent = '.eye{fill:var(--d);stroke:none}.cut{stroke:var(--d);stroke-width:4;stroke-linecap:round}';
+  document.head.appendChild(style);
+  for (let i = 0; i < 64; i++) { const d = document.createElement('div'); d.className = 'sq'; boardEl.appendChild(d); cells.push(d); }
+  const flipped = () => (state.side === 'b') !== !!state.flip;
+  const sqAt = i => { const r = i >> 3, c = i & 7; return flipped() ? r * 8 + (7 - c) : (7 - r) * 8 + c; };
+
+  function render() {
+    const st = board.status(), last = board.peek(), kingChk = st.check || st.reason === 'Checkmate' ? board.king(board.turn) : -1;
+    for (let i = 0; i < 64; i++) {
+      const s = sqAt(i), el = cells[i], code = board.sq[s];
+      let cls = 'sq ' + (((fileOf(s) + rankOf(s)) & 1) ? 'l' : 'd');
+      if (last && (mFrom(last) === s || mTo(last) === s)) cls += ' last';
+      if (s === sel) cls += ' sel';
+      if (s === kingChk) cls += ' chk';
+      if (targets.includes(s)) cls += ' tgt' + (code ? ' occ' : '');
+      el.className = cls; el.dataset.sq = s;
+      let html = code ? pieceSvg(code) : '';
+      if ((i & 7) === 0) html += `<span class="co r">${1 + rankOf(s)}</span>`;
+      if ((i >> 3) === 7) html += `<span class="co f">${'abcdefgh'[fileOf(s)]}</span>`;
+      if (el.innerHTML !== html) el.innerHTML = html;
+    }
+    const eng = 'HELLFIRE 0.3 Hybrid', you = 'You';
+    const topIsWhite = flipped();
+    $('topName').textContent = (topIsWhite ? WHITE : BLACK) === userColor() ? you : eng;
+    $('botName').textContent = (topIsWhite ? BLACK : WHITE) === userColor() ? you : eng;
+    const cap = captured();
+    $('topCap').textContent = topIsWhite ? cap.w : cap.b; $('botCap').textContent = topIsWhite ? cap.b : cap.w;
+    renderMoves(); renderStatus(st); renderWhy();
+    $('bUndo').disabled = !canUndo();
+  }
+  function captured() {
+    // pieces each side has taken, plus the material lead
+    const start = [0, 8, 2, 2, 2, 1, 0], cnt = [[0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0]];
+    for (let s = 0; s < 64; s++) { const c = board.sq[s]; if (c) cnt[colorOf(c)][typeOf(c)]++; }
+    const G = ['', '\u265F\uFE0E', '\u265E\uFE0E', '\u265D\uFE0E', '\u265C\uFE0E', '\u265B\uFE0E'];
+    const lost = col => { let o = ''; for (let t = 5; t >= 1; t--) o += G[t].repeat(Math.max(0, start[t] - cnt[col][t])); return o; };
+    const diff = board.material(WHITE);
+    return { w: lost(BLACK) + (diff > 0 ? ' +' + diff : ''), b: lost(WHITE) + (diff < 0 ? ' +' + (-diff) : '') };
+  }
+  function renderMoves() {
+    const b = new Board(); let html = '';
+    state.moves.forEach((u, i) => {
+      const m = parseUci(u), san = b.san(m), inf = state.info[i + 1];
+      if (i % 2 === 0) html += `<span class="n">${i / 2 + 1}.</span>`;
+      html += `<span class="m${i === state.moves.length - 1 ? ' cur' : ''}${inf && inf.cost > 0 ? ' sac' : ''}">${san}</span>`;
+      b.push(m);
+    });
+    const el = $('moves');
+    el.innerHTML = html || '<span class="n">No moves yet.</span>';
+    el.scrollTop = el.scrollHeight;
+  }
+  const fmtScore = cp => Math.abs(cp) > 29000 ? (cp > 0 ? '+' : '\u2212') + 'M' + (30000 - Math.abs(cp)) : (cp > 0 ? '+' : cp < 0 ? '\u2212' : '') + (Math.abs(cp) / 100).toFixed(2);
+  function renderStatus(st) {
+    let msg;
+    if (st.over) msg = st.reason + (st.result === '1/2-1/2' ? ' \u2014 draw' : ' \u2014 ' + ((st.result === '1-0') === (state.side === 'w') ? 'you win' : 'HELLFIRE wins'));
+    else if (Engine.state === 'error') msg = 'Engine failed to load: ' + (Engine.error || 'unknown error');
+    else if (Engine.state !== 'ready') msg = 'Loading engines\u2026';
+    else if (thinking) msg = 'HELLFIRE is thinking\u2026';
+    else msg = (st.check ? 'Check. ' : '') + 'Your move';
+    if (toast) msg = toast;
+    $('msg').textContent = msg;
+    const inf = state.info[state.moves.length] || state.info[state.moves.length - 1];
+    $('eval').textContent = state.showEval && inf && inf.score !== undefined && inf.score !== null ? fmtScore(inf.score) : '';
+  }
+  function renderWhy() {
+    const el = $('why'), t = state.last;
+    if (!state.showEval || !t || t.ply !== state.moves.length && t.ply !== state.moves.length - 1) { el.style.display = 'none'; return; }
+    el.style.display = 'block';
+    let html = '';
+    if (t.rows && t.rows.length) {
+      html += '<table><tr><th>Candidate</th><th>Eval</th><th>Cost</th><th>Evidence</th><th>From</th></tr>';
+      for (const r of t.rows) html += `<tr class="${r.pick ? 'pick' : ''}"><td>${r.san}${r.verified ? '' : ' ?'}</td><td>${fmtScore(r.score)}</td><td>${r.cost}</td><td>${r.support}/6</td><td>${r.src}</td></tr>`;
+      html += '</table>';
+      html += `<div class="src">${t.note} Evals are from White\u2019s side; \u201c?\u201d marks a candidate that was not re-verified.</div>`;
+    } else html += `<div class="src">${t.note || ''}</div>`;
+    el.innerHTML = html;
+  }
+
+  // ---- moves ---------------------------------------------------------------------
+  function canUndo() {
+    if (thinking) return state.moves.length > 0;
+    const n = state.moves.length;
+    if (!n) return false;
+    if (engineTurn()) return true;        // game ended on the user's move
+    return n >= 2;
+  }
+  function trimInfo() { for (const k of Object.keys(state.info)) if (+k > state.moves.length) delete state.info[k]; if (state.last && state.last.ply > state.moves.length) state.last = null; }
+  function undo() {
+    if (!canUndo()) return;
+    token++; Engine.cancel();
+    let n = thinking || engineTurn() ? 1 : 2;
+    thinking = false;
+    while (n-- > 0 && state.moves.length) { board.pop(); state.moves.pop(); }
+    sel = -1; targets = []; toast = ''; trimInfo(); save(); render(); maybeEngine();
+  }
+  function newGameQuiet(side) {
+    token++; Engine.cancel(); Engine.newGame(); thinking = false;
+    state.side = side; state.flip = false; state.moves = []; state.info = {}; state.last = null; state.started = Date.now();
+    board = new Board(); sel = -1; targets = []; toast = '';
+  }
+  function newGame(side) { newGameQuiet(side); save(); render(); maybeEngine(); }
+  function play(m) {
+    board.push(m); state.moves.push(uci(m)); sel = -1; targets = []; toast = '';
+    save(); render(); maybeEngine();
+  }
+  function tryMove(from, to) {
+    const cands = board.legalMoves().filter(m => mFrom(m) === from && mTo(m) === to);
+    if (!cands.length) return false;
+    if (cands.length > 1) { askPromo(from, to); return true; }
+    play(cands[0]); return true;
+  }
+  function askPromo(from, to) {
+    const el = $('promo'), col = board.turn;
+    el.innerHTML = [5, 4, 3, 2].map(t => `<button data-p="${t}">${pieceSvg(t | (col << 3))}</button>`).join('');
+    el.style.display = 'flex'; pendingPromo = { from, to };
+  }
+  $('promo').addEventListener('click', e => {
+    const b = e.target.closest('button'); $('promo').style.display = 'none';
+    if (b && pendingPromo) play(mv(pendingPromo.from, pendingPromo.to, +b.dataset.p));
+    else { sel = -1; targets = []; render(); }
+    pendingPromo = null;
+  });
+  function select(s) {
+    sel = s; targets = board.legalMoves().filter(m => mFrom(m) === s).map(mTo); render();
+  }
+  const interactive = () => Engine.state === 'ready' && !thinking && !engineTurn() && !board.status().over;
+
+  // tap-to-move and drag-and-drop share one pointer handler
+  let drag = null;
+  const dragEl = $('drag');
+  boardEl.addEventListener('pointerdown', e => {
+    const cell = e.target.closest('.sq'); if (!cell || !interactive()) return;
+    e.preventDefault();
+    const s = +cell.dataset.sq, code = board.sq[s];
+    if (sel >= 0 && targets.includes(s)) { tryMove(sel, s); return; }
+    if (code && colorOf(code) === board.turn) {
+      const again = sel === s;
+      select(s);
+      drag = { from: s, x: e.clientX, y: e.clientY, moved: false, again, size: cell.getBoundingClientRect().width };
+      boardEl.setPointerCapture(e.pointerId);
+    } else { sel = -1; targets = []; render(); }
+  });
+  boardEl.addEventListener('pointermove', e => {
+    if (!drag) return;
+    if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 8) {
+      drag.moved = true;
+      dragEl.innerHTML = pieceSvg(board.sq[drag.from]); dragEl.style.width = dragEl.style.height = drag.size * 1.5 + 'px'; dragEl.style.display = 'block';
+      dragEl.firstChild.style.width = dragEl.firstChild.style.height = '100%';
+    }
+    if (drag.moved) { dragEl.style.left = e.clientX + 'px'; dragEl.style.top = e.clientY + 'px'; }
+  });
+  const endDrag = e => {
+    if (!drag) return;
+    const d = drag; drag = null; dragEl.style.display = 'none';
+    if (d.moved) {
+      const el = document.elementFromPoint(e.clientX, e.clientY), cell = el && el.closest ? el.closest('#board .sq') : null;
+      if (cell && +cell.dataset.sq !== d.from && tryMove(d.from, +cell.dataset.sq)) return;
+      render();
+    } else if (d.again) { sel = -1; targets = []; render(); }
+  };
+  boardEl.addEventListener('pointerup', endDrag);
+  boardEl.addEventListener('pointercancel', () => { drag = null; dragEl.style.display = 'none'; });
+
+  // ---- engine turn ---------------------------------------------------------------
+  function maybeEngine() {
+    if (Engine.state !== 'ready' || thinking || !engineTurn() || board.status().over) return;
+    engineMove();
+  }
+  async function engineMove() {
+    const my = ++token, ply = state.moves.length + 1;
+    thinking = true; thinkStart = performance.now(); thinkSecs = state.time; render(); tick();
+    const b = board.copy();
+    let res;
+    try { res = await Engine.think(b, state.time, state.risk); }
+    catch (e) { res = { error: e, move: b.legalMoves()[0] }; }
+    if (my !== token) return;
+    thinking = false;
+    if (!res.move) { render(); return; }
+    record(b, res, ply);
+    play(res.move);
+    if (res.error) { toast = 'Engine error: ' + (res.error.message || res.error) + '. Played a fallback move.'; render(); }
+  }
+  function record(b, res, ply) {
+    const side = b.turn, sign = side === WHITE ? 1 : -1, t = res.trace, chosen = uci(res.move);
+    const inf = { ms: res.ms };
+    const last = { ply, rows: [], note: '' };
+    if (t && t.rows) {
+      const tag = { core: 'SF', pat: 'Pat', scout: 'Scout', tal: 'Tal', geometry: 'Geo' };
+      const top = t.rows[t.best].score;
+      inf.score = sign * t.rows[chosen].score; inf.cost = Math.max(0, top - t.rows[chosen].score);
+      for (const k of Object.keys(t.rows)) {
+        const x = t.rows[k];
+        last.rows.push({ san: b.san(parseUci(k)), score: sign * x.score, cost: Math.max(0, top - x.score), support: x.support, verified: x.verified, pick: k === chosen,
+          src: Object.keys(t.sources).filter(s => t.sources[s].includes(k)).map(s => tag[s]).join('+') });
+      }
+      last.rows.sort((p, q) => q.pick - p.pick || p.cost - q.cost);
+      last.rows = last.rows.slice(0, 7);
+      last.note = chosen === t.best ? `Played the best verified move in ${(res.ms / 1000).toFixed(1)} s.`
+        : `Chose ${b.san(res.move)} over ${b.san(parseUci(t.best))}, investing ${inf.cost} cp (RiskCeiling ${state.risk}) for the attack. ${(res.ms / 1000).toFixed(1)} s.`;
+    } else {
+      const s = Engine.inferno && Engine.inferno.lastScore;
+      if (res.complete && s !== null && s !== undefined) inf.score = sign * s;
+      last.note = res.complete ? `Forced or decisive move, no comparison needed. ${(res.ms / 1000).toFixed(1)} s.` : 'Time limit reached: played the latest verified candidate.';
+    }
+    if (res.failures && res.failures.length) last.note += ' Advisor disabled: ' + res.failures.map(f => f[1]).join(', ') + '.';
+    state.info[ply] = inf; state.last = last;
+  }
+  function tick() {
+    const bar = $('bar').firstElementChild;
+    if (!thinking) { bar.style.width = '0'; return; }
+    bar.style.width = Math.min(100, (performance.now() - thinkStart) / (thinkSecs * 10)) + '%';
+    requestAnimationFrame(tick);
+  }
+
+  // ---- PGN -----------------------------------------------------------------------
+  function pgn() {
+    const st = board.status(), d = new Date(state.started), pad = n => String(n).padStart(2, '0');
+    const eng = `HELLFIRE 0.3 Hybrid Mobile (RiskCeiling ${state.risk}, ${state.time}s)`;
+    const result = st.over ? st.result : '*';
+    const tags = [['Event', 'HELLFIRE Mobile game'], ['Site', 'iPhone, offline'], ['Date', `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`], ['Round', '-'],
+      ['White', state.side === 'w' ? 'Player' : eng], ['Black', state.side === 'b' ? 'Player' : eng], ['Result', result]];
+    const b = new Board(); const words = [];
+    state.moves.forEach((u, i) => { const m = parseUci(u); if (i % 2 === 0) words.push(i / 2 + 1 + '.'); words.push(b.san(m)); b.push(m); });
+    words.push(result);
+    let body = '', line = '';
+    for (const w of words) { if (line.length + w.length + 1 > 78) { body += line.trimEnd() + '\n'; line = ''; } line += w + ' '; }
+    body += line.trimEnd();
+    return tags.map(([k, v]) => `[${k} "${v}"]`).join('\n') + '\n\n' + body + '\n';
+  }
+  const flash = (btn, text) => { const o = btn.textContent; btn.textContent = text; setTimeout(() => { btn.textContent = o; }, 1400); };
+  $('bCopy').onclick = async e => {
+    const ta = $('pgn');
+    try { await navigator.clipboard.writeText(ta.value); flash(e.target, 'Copied'); }
+    catch (err) { ta.focus(); ta.select(); try { document.execCommand('copy'); flash(e.target, 'Copied'); } catch (e2) { flash(e.target, 'Select & copy'); } }
+  };
+  const pgnName = () => `hellfire-${new Date(state.started).toISOString().slice(0, 10)}.pgn`;
+  $('bShare').onclick = async e => {
+    const text = $('pgn').value;
+    try {
+      const file = new File([text], pgnName(), { type: 'application/x-chess-pgn' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], title: 'HELLFIRE game' });
+      else if (navigator.share) await navigator.share({ title: 'HELLFIRE game', text });
+      else flash(e.target, 'Not available');
+    } catch (err) { if (err && err.name !== 'AbortError') flash(e.target, 'Not available'); }
+  };
+  $('bSave').onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([$('pgn').value], { type: 'application/x-chess-pgn' })); a.download = pgnName();
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  };
+
+  // ---- sheets and settings -------------------------------------------------------
+  const open = id => $(id).classList.add('open'), close = el => el.classList.remove('open');
+  document.querySelectorAll('.sheet').forEach(s => s.addEventListener('click', e => { if (e.target === s || e.target.closest('[data-close]')) close(s); }));
+  $('bNew').onclick = () => open('sNew');
+  $('sNew').querySelectorAll('[data-side]').forEach(b => b.onclick = () => { close($('sNew')); newGame(b.dataset.side); });
+  $('bUndo').onclick = undo;
+  $('bFlip').onclick = () => { state.flip = !state.flip; save(); render(); };
+  function syncSettings() {
+    $('risk').value = state.risk; $('riskOut').textContent = state.risk;
+    $('time').value = state.time; $('timeOut').textContent = state.time + ' s';
+    $('showEval').checked = !!state.showEval;
+  }
+  $('bSet').onclick = () => { syncSettings(); $('pgn').value = pgn(); renderEngines(); open('sSet'); };
+  $('risk').oninput = e => { state.risk = +e.target.value; $('riskOut').textContent = state.risk; save(); };
+  $('riskChips').onclick = e => { if (e.target.tagName === 'BUTTON') { state.risk = +e.target.textContent; syncSettings(); save(); } };
+  $('time').oninput = e => { state.time = +e.target.value; $('timeOut').textContent = state.time + ' s'; save(); };
+  $('showEval').onchange = e => { state.showEval = e.target.checked; save(); render(); };
+  function renderEngines() {
+    const d = Engine.detail, names = ['Stockfish 17.1', 'Patricia 5.1', 'Scout (Amanda)'];
+    $('engines').innerHTML = 'Engines: ' + names.map(n => `<span class="${d[n] === 'ok' ? 'ok' : d[n] ? 'bad' : ''}">${n} ${d[n] === 'ok' ? '\u2713' : d[n] || '\u2026'}</span>`).join(' \u00b7 ');
+    $('ver').textContent = 'Version ' + VERSION;
+  }
+
+  // ---- offline -------------------------------------------------------------------
+  function netStatus(text, ok) { const n = $('net'); n.textContent = text; n.className = ok ? 'ok' : ''; }
+  async function setupOffline() {
+    if (!('serviceWorker' in navigator)) { netStatus('online only'); return; }
+    try {
+      const reg = await navigator.serviceWorker.register('sw.js');
+      navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.type === 'cached') netStatus('offline ready \u2713', true); if (e.data && e.data.type === 'progress') netStatus('saving for offline ' + e.data.pct + '%'); });
+      await navigator.serviceWorker.ready;
+      const sw = reg.active || navigator.serviceWorker.controller;
+      if (sw) sw.postMessage({ type: 'status' });
+    } catch (e) { netStatus('online only'); }
+  }
+
+  // ---- start ---------------------------------------------------------------------
+  load(); syncSettings(); render();
+  Engine.onStatus = () => { render(); if ($('sSet').classList.contains('open')) renderEngines(); if (Engine.state === 'ready') maybeEngine(); };
+  setupOffline();
+  Engine.load();
+  // test hook (used by the automated browser checks)
+  function loadGame(moves, side) {
+    newGameQuiet(side);
+    for (const u of moves) { board.pushUci(u); state.moves.push(u); }
+    save(); render(); maybeEngine();
+  }
+  self.__hf = { loadGame, state, get board() { return board; }, Engine, play: u => play(parseUci(u)), newGame, undo, pgn, get thinking() { return thinking; } };
+})();

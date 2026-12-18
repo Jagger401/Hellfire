@@ -1,0 +1,1285 @@
+[
+ {
+  "id": "Cold-French-W_27",
+  "kind": "known",
+  "target": "c3d5",
+  "move": "c3d5",
+  "ms": 4234,
+  "best": "c3d5",
+  "anchor": "c3d5",
+  "sources": {
+   "core": [
+    "c3d5",
+    "f3g5",
+    "b4b5"
+   ],
+   "pat": [
+    "c3d5",
+    "b4b5"
+   ],
+   "scout": [
+    "f3g5"
+   ],
+   "geometry": [
+    "f4g5",
+    "d1d5",
+    "d1d4"
+   ]
+  },
+  "cost": 0,
+  "rows": 4
+ },
+ {
+  "id": "ABSURD-Dragon-W_69",
+  "kind": "known",
+  "target": "f6c6",
+  "move": "f6c6",
+  "ms": 132,
+  "cost": null,
+  "rows": 0
+ },
+ {
+  "id": "ABSURD-Italian-W_21",
+  "kind": "known",
+  "target": "f3g5",
+  "move": "f3g5",
+  "ms": 4066,
+  "best": "f3g5",
+  "anchor": "h4g3",
+  "sources": {
+   "core": [
+    "h4g3",
+    "f3g5",
+    "h4g5"
+   ],
+   "pat": [
+    "f3g5",
+    "h4g3"
+   ],
+   "scout": [
+    "f3g5"
+   ],
+   "geometry": [
+    "f3e5",
+    "c4e6"
+   ]
+  },
+  "cost": 0,
+  "rows": 3
+ },
+ {
+  "id": "ABSURD-KID-W_29",
+  "kind": "known",
+  "target": "d1d4",
+  "move": "d1d4",
+  "ms": 4276,
+  "best": "d1d4",
+  "anchor": "d1d4",
+  "sources": {
+   "core": [
+    "d1d4",
+    "d5d6",
+    "f1e1"
+   ],
+   "pat": [
+    "d1d4",
+    "d5d6"
+   ],
+   "scout": [
+    "d1d4"
+   ],
+   "geometry": [
+    "e2h5",
+    "b3b6",
+    "b3h3"
+   ]
+  },
+  "cost": 0,
+  "rows": 3
+ },
+ {
+  "id": "Patricia-Dragon-W_37",
+  "kind": "known",
+  "target": "h5f6",
+  "move": "h5f6",
+  "ms": 4174,
+  "best": "h5f6",
+  "anchor": "h5f6",
+  "sources": {
+   "core": [
+    "h5f6",
+    "f1c4",
+    "f1h3"
+   ],
+   "pat": [
+    "h5f6"
+   ],
+   "scout": [
+    "h5f6"
+   ],
+   "geometry": [
+    "d2d4",
+    "d2d5",
+    "g5g6"
+   ]
+  },
+  "cost": 0,
+  "rows": 3
+ },
+ {
+  "id": "Patricia-Italian-B_32",
+  "kind": "known",
+  "target": "f4h3",
+  "move": "c8h3",
+  "ms": 4205,
+  "best": "c8h3",
+  "anchor": "f6h6",
+  "sources": {
+   "core": [
+    "f6h6",
+    "c8h3",
+    "g7g5"
+   ],
+   "pat": [
+    "c8h3",
+    "f4h3"
+   ],
+   "scout": [
+    "f4h3"
+   ],
+   "geometry": [
+    "h5g3",
+    "f6f5",
+    "f6h4"
+   ]
+  },
+  "cost": 0,
+  "rows": 5
+ },
+ {
+  "id": "Patricia-Italian-W_23",
+  "kind": "known",
+  "target": "f3g5",
+  "move": "f3g5",
+  "ms": 4066,
+  "best": "f3g5",
+  "anchor": "f3g5",
+  "sources": {
+   "core": [
+    "f3g5",
+    "h4g3",
+    "b2b4"
+   ],
+   "pat": [
+    "f3g5",
+    "h4g3"
+   ],
+   "scout": [
+    "f3g5"
+   ],
+   "geometry": [
+    "f3e5",
+    "d1b3",
+    "a2e6"
+   ]
+  },
+  "cost": 0,
+  "rows": 3
+ },
+ {
+  "id": "Patricia-KID-W_121",
+  "kind": "known",
+  "target": "g6g4",
+  "move": "g6g4",
+  "ms": 634,
+  "cost": null,
+  "rows": 0
+ },
+ {
+  "id": "Stockfish-French-B_60",
+  "kind": "known",
+  "target": "f6f3",
+  "move": "f6f3",
+  "ms": 4128,
+  "best": "f6f3",
+  "anchor": "f6f3",
+  "sources": {
+   "core": [
+    "f6f3",
+    "c6b4",
+    "f6g6"
+   ],
+   "pat": [
+    "f6f3",
+    "c6b4"
+   ],
+   "scout": [
+    "f6f3"
+   ],
+   "geometry": [
+    "g7g4",
+    "g7g2",
+    "g7g5"
+   ]
+  },
+  "cost": 0,
+  "rows": 4
+ },
+ {
+  "id": "Stockfish-Italian-W_31",
+  "kind": "known",
+  "target": "e5e6",
+  "move": "e5e6",
+  "ms": 3958,
+  "best": "e5e6",
+  "anchor": "e5e6",
+  "sources": {
+   "core": [
+    "e5e6",
+    "b3c4",
+    "b3c2"
+   ],
+   "pat": [
+    "e5e6",
+    "b3c2"
+   ],
+   "scout": [
+    "b3c4"
+   ],
+   "geometry": [
+    "c1h6",
+    "d1d3",
+    "f3g5"
+   ]
+  },
+  "cost": 0,
+  "rows": 3
+ },
+ {
+  "id": "Stockfish-KID-B_50",
+  "kind": "known",
+  "target": "h4f3",
+  "move": "h4f3",
+  "ms": 622,
+  "cost": null,
+  "rows": 0
+ },
+ {
+  "id": "Stockfish-KID-W_81",
+  "kind": "known",
+  "target": "e1e7",
+  "move": "e1e7",
+  "ms": 4126,
+  "best": "e1e7",
+  "anchor": "e1e7",
+  "sources": {
+   "core": [
+    "e1e7",
+    "h2h4",
+    "e1e3"
+   ],
+   "pat": [
+    "e1e7",
+    "f6f3"
+   ],
+   "scout": [
+    "e1e7"
+   ],
+   "geometry": [
+    "e1e8",
+    "f6e7",
+    "f6g7"
+   ]
+  },
+  "cost": 0,
+  "rows": 4
+ },
+ {
+  "id": "Hellfire-Dragon-W_59",
+  "kind": "known",
+  "target": "h1h5",
+  "move": "h1h5",
+  "ms": 622,
+  "cost": null,
+  "rows": 0
+ },
+ {
+  "id": "Hellfire-French-B_102",
+  "kind": "known",
+  "target": "e5e4",
+  "move": "e5e4",
+  "ms": 3961,
+  "best": "e5e4",
+  "anchor": "e5e4",
+  "sources": {
+   "core": [
+    "e5e4",
+    "e5g5",
+    "e5h5"
+   ],
+   "pat": [
+    "e5e4"
+   ],
+   "scout": [
+    "f7f5"
+   ],
+   "geometry": [
+    "b7e4",
+    "b7b2",
+    "b7a7"
+   ]
+  },
+  "cost": 0,
+  "rows": 4
+ },
+ {
+  "id": "Hellfire-Italian-B_54",
+  "kind": "known",
+  "target": "h3g2",
+  "move": "h3g2",
+  "ms": 4128,
+  "best": "h3g2",
+  "anchor": "f4g2",
+  "sources": {
+   "core": [
+    "f4g2",
+    "h3g2",
+    "g8h7"
+   ],
+   "pat": [
+    "h3g2",
+    "f4g2"
+   ],
+   "scout": [
+    "h3g2"
+   ],
+   "geometry": [
+    "g6g2",
+    "h4g3",
+    "h4f2"
+   ]
+  },
+  "cost": 0,
+  "rows": 4
+ },
+ {
+  "id": "Hellfire-KID-W_73",
+  "kind": "known",
+  "target": "d4a7",
+  "move": "d4c4",
+  "ms": 4289,
+  "best": "d4e4",
+  "anchor": "d4e4",
+  "sources": {
+   "core": [
+    "d4e4",
+    "d4d5",
+    "d4b4"
+   ],
+   "pat": [
+    "d4c4",
+    "d4e4"
+   ],
+   "scout": [
+    "b5b6"
+   ],
+   "geometry": [
+    "f3g5",
+    "d4g7",
+    "f1c4"
+   ]
+  },
+  "cost": 18,
+  "rows": 6
+ },
+ {
+  "id": "Blind-Italian-W_57",
+  "kind": "known",
+  "target": "f7h6",
+  "move": "f7g5",
+  "ms": 3815,
+  "cost": null,
+  "rows": 0
+ },
+ {
+  "id": "Blind-KID-B_64",
+  "kind": "known",
+  "target": "g3f2",
+  "move": "g3f2",
+  "ms": 615,
+  "cost": null,
+  "rows": 0
+ },
+ {
+  "id": "ABSURD500-KID-W_87",
+  "kind": "known",
+  "target": "f6e5",
+  "move": "f6e5",
+  "ms": 4067,
+  "best": "f6e5",
+  "anchor": "f6e5",
+  "sources": {
+   "core": [
+    "f6e5",
+    "f6h4",
+    "a1a2"
+   ],
+   "pat": [
+    "f6e5",
+    "a1a2"
+   ],
+   "scout": [
+    "f6e5"
+   ],
+   "geometry": [
+    "a1h1",
+    "a1b1",
+    "a1c1"
+   ]
+  },
+  "cost": 0,
+  "rows": 3
+ },
+ {
+  "id": "Patricia500-French-W_63",
+  "kind": "known",
+  "target": "a7d7",
+  "move": "a7d7",
+  "ms": 2697,
+  "best": "a7d7",
+  "anchor": "a7d7",
+  "sources": {
+   "core": [
+    "a7d7",
+    "d6a3",
+    "b6c5"
+   ],
+   "pat": [
+    "a7d7"
+   ],
+   "scout": [
+    "a7d7"
+   ],
+   "geometry": [
+    "c1c8",
+    "c1c4",
+    "c1c6"
+   ]
+  },
+  "cost": 0,
+  "rows": 1
+ },
+ {
+  "id": "Patricia500-Italian-B_40",
+  "kind": "known",
+  "target": "h5g4",
+  "move": "h5g4",
+  "ms": 4066,
+  "best": "h5g4",
+  "anchor": "h5g4",
+  "sources": {
+   "core": [
+    "h5g4",
+    "e5e4",
+    "f4h3"
+   ],
+   "pat": [
+    "h5g4",
+    "e5e4"
+   ],
+   "scout": [
+    "f4h3"
+   ],
+   "geometry": [
+    "c8g4",
+    "e8e6",
+    "f6e4"
+   ]
+  },
+  "cost": 0,
+  "rows": 3
+ },
+ {
+  "id": "Patricia500-Italian-W_77",
+  "kind": "known",
+  "target": "f6f7",
+  "move": "f6f7",
+  "ms": 614,
+  "cost": null,
+  "rows": 0
+ },
+ {
+  "id": "Patricia500-KID-B_36",
+  "kind": "known",
+  "target": "f4g2",
+  "move": "f4g2",
+  "ms": 4062,
+  "best": "f4g2",
+  "anchor": "f4g2",
+  "sources": {
+   "core": [
+    "f4g2",
+    "f4h3",
+    "f8g8"
+   ],
+   "pat": [
+    "f4g2",
+    "f4h3"
+   ],
+   "scout": [
+    "f4g2"
+   ],
+   "geometry": [
+    "h4h3",
+    "h4g3",
+    "c8e6"
+   ]
+  },
+  "cost": 0,
+  "rows": 3
+ },
+ {
+  "id": "Final-Italian-B_32",
+  "kind": "known",
+  "target": "f6g4",
+  "move": "f6g4",
+  "ms": 4108,
+  "best": "f6g4",
+  "anchor": "f6g4",
+  "sources": {
+   "core": [
+    "f6g4",
+    "e5e4",
+    "h4f3"
+   ],
+   "pat": [
+    "f6g4",
+    "e5e4"
+   ],
+   "scout": [
+    "f6g4"
+   ],
+   "geometry": [
+    "f6e4",
+    "e8e6",
+    "d8d5"
+   ]
+  },
+  "cost": 0,
+  "rows": 2
+ },
+ {
+  "id": "ABSURD500-Dragon-B_24",
+  "kind": "level",
+  "target": "",
+  "move": "a8b8",
+  "ms": 4067,
+  "best": "a8b8",
+  "anchor": "a8b8",
+  "sources": {
+   "core": [
+    "a8b8",
+    "f6d5",
+    "e7e5"
+   ],
+   "pat": [
+    "f6d5",
+    "a8b8"
+   ],
+   "scout": [
+    "a8b8"
+   ],
+   "geometry": [
+    "c8h3",
+    "f6g4",
+    "f6e4"
+   ]
+  },
+  "cost": 0,
+  "rows": 3
+ },
+ {
+  "id": "ABSURD500-Dragon-W_27",
+  "kind": "level",
+  "target": "",
+  "move": "h1h4",
+  "ms": 4119,
+  "best": "c3d5",
+  "anchor": "c3d5",
+  "sources": {
+   "core": [
+    "c3d5",
+    "c3e2",
+    "h1h4"
+   ],
+   "pat": [
+    "c3e2",
+    "d4g7"
+   ],
+   "scout": [
+    "d4g7"
+   ],
+   "geometry": [
+    "h1h5",
+    "h1h3",
+    "f1c4"
+   ]
+  },
+  "cost": 2,
+  "rows": 5
+ },
+ {
+  "id": "Aggro-Dragon-B_24",
+  "kind": "level",
+  "target": "",
+  "move": "d8a5",
+  "ms": 4274,
+  "best": "d8a5",
+  "anchor": "d8c7",
+  "sources": {
+   "core": [
+    "d8c7",
+    "d8a5",
+    "b8b7"
+   ],
+   "pat": [
+    "d8a5"
+   ],
+   "scout": [
+    "d8c7"
+   ],
+   "geometry": [
+    "f6g4",
+    "b8b5",
+    "d7h3"
+   ]
+  },
+  "cost": 0,
+  "rows": 3
+ },
+ {
+  "id": "Aggro-Dragon-W_23",
+  "kind": "level",
+  "target": "",
+  "move": "e1g1",
+  "ms": 4279,
+  "best": "e1g1",
+  "anchor": "c3b5",
+  "sources": {
+   "core": [
+    "c3b5",
+    "e1g1",
+    "h2h4"
+   ],
+   "pat": [
+    "e1g1",
+    "a2a3"
+   ],
+   "scout": [
+    "a2a3"
+   ],
+   "geometry": [
+    "d2h6",
+    "d2g5",
+    "e2c4"
+   ]
+  },
+  "cost": 0,
+  "rows": 4
+ },
+ {
+  "id": "Blind-Dragon-B_24",
+  "kind": "level",
+  "target": "",
+  "move": "d6d5",
+  "ms": 4274,
+  "best": "d8c7",
+  "anchor": "d8c7",
+  "sources": {
+   "core": [
+    "d8c7",
+    "f6d7",
+    "d6d5"
+   ],
+   "pat": [
+    "d6d5",
+    "d8c7"
+   ],
+   "scout": [
+    "d6d5"
+   ],
+   "geometry": [
+    "f6g4",
+    "d8b6",
+    "f6e4"
+   ]
+  },
+  "cost": 15,
+  "rows": 3
+ },
+ {
+  "id": "Cold-Dragon-B_26",
+  "kind": "level",
+  "target": "",
+  "move": "a6a5",
+  "ms": 4283,
+  "best": "a6a5",
+  "anchor": "d8c7",
+  "sources": {
+   "core": [
+    "d8c7",
+    "a6a5",
+    "b5b4"
+   ],
+   "pat": [
+    "a6a5",
+    "d8c7"
+   ],
+   "scout": [
+    "c8e6"
+   ],
+   "geometry": [
+    "c8h3",
+    "b8b6",
+    "f6g4"
+   ]
+  },
+  "cost": 0,
+  "rows": 5
+ },
+ {
+  "id": "ABSURD500-French-B_24",
+  "kind": "level",
+  "target": "",
+  "move": "c5b6",
+  "ms": 4281,
+  "best": "c5a5",
+  "anchor": "c5b6",
+  "sources": {
+   "core": [
+    "c5b6",
+    "c5a5",
+    "c5a7"
+   ],
+   "pat": [
+    "c5c7",
+    "c5a5"
+   ],
+   "scout": [
+    "c5b6"
+   ],
+   "geometry": [
+    "d7b5",
+    "c5f2",
+    "c5d4"
+   ]
+  },
+  "cost": 8,
+  "rows": 4
+ },
+ {
+  "id": "Aggro-French-B_24",
+  "kind": "level",
+  "target": "",
+  "move": "b4d3",
+  "ms": 4203,
+  "best": "b4d3",
+  "anchor": "b4d3",
+  "sources": {
+   "core": [
+    "b4d3",
+    "f8e7",
+    "c7d8"
+   ],
+   "pat": [
+    "b4d3",
+    "c7b6"
+   ],
+   "scout": [
+    "b4d3"
+   ],
+   "geometry": [
+    "c7e5",
+    "c7d6",
+    "f8c5"
+   ]
+  },
+  "cost": 0,
+  "rows": 4
+ },
+ {
+  "id": "Blind-French-B_26",
+  "kind": "level",
+  "target": "",
+  "move": "e8g8",
+  "ms": 4281,
+  "best": "b6c7",
+  "anchor": "b6c7",
+  "sources": {
+   "core": [
+    "b6c7",
+    "h7h6",
+    "a8c8"
+   ],
+   "pat": [
+    "h7h6",
+    "e8g8"
+   ],
+   "scout": [
+    "e8g8"
+   ],
+   "geometry": [
+    "b6d4",
+    "b6b5",
+    "a5c4"
+   ]
+  },
+  "cost": 0,
+  "rows": 5
+ },
+ {
+  "id": "Cold-French-B_26",
+  "kind": "level",
+  "target": "",
+  "move": "e8g8",
+  "ms": 4273,
+  "best": "b6b4",
+  "anchor": "b6b4",
+  "sources": {
+   "core": [
+    "b6b4",
+    "e8g8",
+    "a8c8"
+   ],
+   "pat": [
+    "c6a5",
+    "e8g8"
+   ],
+   "scout": [
+    "e8g8"
+   ],
+   "geometry": [
+    "b6d4",
+    "b6b5",
+    "b6b2"
+   ]
+  },
+  "cost": 0,
+  "rows": 4
+ },
+ {
+  "id": "Final-French-B_24",
+  "kind": "level",
+  "target": "",
+  "move": "e7f5",
+  "ms": 4277,
+  "best": "e7f5",
+  "anchor": "e7f5",
+  "sources": {
+   "core": [
+    "e7f5",
+    "h7h6",
+    "b4c6"
+   ],
+   "pat": [
+    "e7f5",
+    "h7h6"
+   ],
+   "scout": [
+    "e7f5"
+   ],
+   "geometry": [
+    "b4d3",
+    "c8c5",
+    "b6d4"
+   ]
+  },
+  "cost": 0,
+  "rows": 3
+ },
+ {
+  "id": "Patricia500-French-B_24",
+  "kind": "level",
+  "target": "",
+  "move": "e7c6",
+  "ms": 3956,
+  "best": "e7c6",
+  "anchor": "a5c6",
+  "sources": {
+   "core": [
+    "a5c6",
+    "a8c8",
+    "e7c6"
+   ],
+   "pat": [
+    "a5c6",
+    "e7c6"
+   ],
+   "scout": [
+    "a5c6"
+   ],
+   "geometry": [
+    "b6d4",
+    "b6b5",
+    "b6c5"
+   ]
+  },
+  "cost": 0,
+  "rows": 3
+ },
+ {
+  "id": "ABSURD500-KID-B_24",
+  "kind": "level",
+  "target": "",
+  "move": "d7c5",
+  "ms": 4286,
+  "best": "d7c5",
+  "anchor": "d7c5",
+  "sources": {
+   "core": [
+    "d7c5",
+    "f7f5",
+    "g8h8"
+   ],
+   "pat": [
+    "d7c5",
+    "f7f6"
+   ],
+   "scout": [
+    "d7c5"
+   ],
+   "geometry": [
+    "c8a6",
+    "e7f5"
+   ]
+  },
+  "cost": 0,
+  "rows": 5
+ },
+ {
+  "id": "Blind-KID-B_24",
+  "kind": "level",
+  "target": "",
+  "move": "f6h5",
+  "ms": 4278,
+  "best": "f6h5",
+  "anchor": "f6h5",
+  "sources": {
+   "core": [
+    "f6h5",
+    "g6g5",
+    "f6h7"
+   ],
+   "pat": [
+    "f6h5",
+    "g8h7"
+   ],
+   "scout": [
+    "g6g5"
+   ],
+   "geometry": [
+    "c8h3",
+    "f6g4"
+   ]
+  },
+  "cost": 0,
+  "rows": 4
+ },
+ {
+  "id": "Blind-KID-W_29",
+  "kind": "level",
+  "target": "",
+  "move": "f1d1",
+  "ms": 4197,
+  "best": "c4c5",
+  "anchor": "c4c5",
+  "sources": {
+   "core": [
+    "c4c5",
+    "f1e1",
+    "f1d1"
+   ],
+   "pat": [
+    "f1e1",
+    "c4c5"
+   ],
+   "scout": [
+    "e4c3"
+   ],
+   "geometry": [
+    "f3g5",
+    "c2c3",
+    "f3e5"
+   ]
+  },
+  "cost": 18,
+  "rows": 5
+ },
+ {
+  "id": "Cold-KID-B_24",
+  "kind": "level",
+  "target": "",
+  "move": "f5e4",
+  "ms": 4171,
+  "best": "h7h6",
+  "anchor": "h7h6",
+  "sources": {
+   "core": [
+    "h7h6",
+    "f5e4",
+    "h5f4"
+   ],
+   "pat": [
+    "h7h6",
+    "f5e4"
+   ],
+   "scout": [
+    "f5e4"
+   ],
+   "geometry": [
+    "h5g3",
+    "e7d5",
+    "c8e6"
+   ]
+  },
+  "cost": 12,
+  "rows": 3
+ },
+ {
+  "id": "Fire-KID-B_24",
+  "kind": "level",
+  "target": "",
+  "move": "g6g5",
+  "ms": 4171,
+  "best": "g8h7",
+  "anchor": "g8h7",
+  "sources": {
+   "core": [
+    "g8h7",
+    "g6g5",
+    "d6c5"
+   ],
+   "pat": [
+    "g8h7",
+    "g6g5"
+   ],
+   "scout": [
+    "g6g5"
+   ],
+   "geometry": [
+    "c8h3",
+    "a8a6",
+    "c8g4"
+   ]
+  },
+  "cost": 33,
+  "rows": 3
+ },
+ {
+  "id": "Fire-KID-W_31",
+  "kind": "level",
+  "target": "",
+  "move": "c3e4",
+  "ms": 2697,
+  "best": "c3e4",
+  "anchor": "c3e4",
+  "sources": {
+   "core": [
+    "c3e4",
+    "g4c8",
+    "c3b5"
+   ],
+   "pat": [
+    "c3e4"
+   ],
+   "scout": [
+    "c3e4"
+   ],
+   "geometry": [
+    "d2h6",
+    "e1e8",
+    "e1e7"
+   ]
+  },
+  "cost": 0,
+  "rows": 1
+ },
+ {
+  "id": "Blind-Italian-B_24",
+  "kind": "level",
+  "target": "",
+  "move": "b6e3",
+  "ms": 4123,
+  "best": "b6e3",
+  "anchor": "b6e3",
+  "sources": {
+   "core": [
+    "b6e3",
+    "c7c6",
+    "d6d5"
+   ],
+   "pat": [
+    "d6d5"
+   ],
+   "scout": [
+    "b6e3"
+   ],
+   "geometry": [
+    "c8h3",
+    "a8a6",
+    "f6g4"
+   ]
+  },
+  "cost": 0,
+  "rows": 4
+ },
+ {
+  "id": "Blind-Italian-W_23",
+  "kind": "level",
+  "target": "",
+  "move": "d3d4",
+  "ms": 4283,
+  "best": "d3d4",
+  "anchor": "d3d4",
+  "sources": {
+   "core": [
+    "d3d4",
+    "g2g3",
+    "f1e1"
+   ],
+   "pat": [
+    "d3d4",
+    "f1e1"
+   ],
+   "scout": [
+    "d3d4"
+   ],
+   "geometry": [
+    "a3d6",
+    "d1e2",
+    "f3g5"
+   ]
+  },
+  "cost": 0,
+  "rows": 4
+ },
+ {
+  "id": "Cold-Italian-B_24",
+  "kind": "level",
+  "target": "",
+  "move": "b6c5",
+  "ms": 4278,
+  "best": "b6c7",
+  "anchor": "b6c7",
+  "sources": {
+   "core": [
+    "b6c7",
+    "f8e8",
+    "b6c5"
+   ],
+   "pat": [
+    "b6c7",
+    "c8g4"
+   ],
+   "scout": [
+    "b6c5"
+   ],
+   "geometry": [
+    "c8h3",
+    "a8a6",
+    "g6h4"
+   ]
+  },
+  "cost": 11,
+  "rows": 4
+ },
+ {
+  "id": "Cold-Italian-W_23",
+  "kind": "level",
+  "target": "",
+  "move": "d2c4",
+  "ms": 4284,
+  "best": "d2c4",
+  "anchor": "d2c4",
+  "sources": {
+   "core": [
+    "d2c4",
+    "d2f1",
+    "b3c2"
+   ],
+   "pat": [
+    "d2c4",
+    "b3c2"
+   ],
+   "scout": [
+    "b3d5"
+   ],
+   "geometry": [
+    "f3g5",
+    "e1e3",
+    "f3e5"
+   ]
+  },
+  "cost": 0,
+  "rows": 5
+ },
+ {
+  "id": "Final-Italian-B_24",
+  "kind": "level",
+  "target": "",
+  "move": "g4h5",
+  "ms": 4198,
+  "best": "g4h5",
+  "anchor": "g4h5",
+  "sources": {
+   "core": [
+    "g4h5",
+    "g4e6",
+    "g4c8"
+   ],
+   "pat": [
+    "g4h5",
+    "g4e6"
+   ],
+   "scout": [
+    "g4h3"
+   ],
+   "geometry": [
+    "g6f4",
+    "a8a6",
+    "g6h4"
+   ]
+  },
+  "cost": 0,
+  "rows": 4
+ },
+ {
+  "id": "Final-Italian-W_23",
+  "kind": "level",
+  "target": "",
+  "move": "f1e1",
+  "ms": 4201,
+  "best": "a2a4",
+  "anchor": "f1e1",
+  "sources": {
+   "core": [
+    "f1e1",
+    "a2a4",
+    "c4d3"
+   ],
+   "pat": [
+    "f1e1",
+    "c4d3"
+   ],
+   "scout": [
+    "d4e5"
+   ],
+   "geometry": [
+    "f3g5",
+    "f3e5"
+   ]
+  },
+  "cost": 1,
+  "rows": 4
+ }
+]
