@@ -19,3 +19,13 @@ copy /b Duo.part?? HELLFIRE-0.3-Windows-AVX2.zip
 ```
 
 Check the SHA-256 against SHA256SUMS before extracting.
+
+## Claude Hellfire 1.0 (separate engine)
+
+A different, standalone engine lives in [`claude-hellfire/`](claude-hellfire/). It's a fork of Patricia 5.1 with a hand-written king-hunt evaluation, compensation gating for sacrifices and sacrifice-friendly search. It shows up in Arena as "Claude Hellfire 1.0".
+
+- Windows exe (AVX2): [`claude-hellfire/Claude_Hellfire.exe`](claude-hellfire/Claude_Hellfire.exe)
+- Setup, settings, benchmarks and weaknesses: [`claude-hellfire/CLAUDE_HELLFIRE.md`](claude-hellfire/CLAUDE_HELLFIRE.md)
+- Annotated games: [`claude-hellfire/benchmark/Claude_Hellfire_games_annotated.pgn`](claude-hellfire/benchmark/Claude_Hellfire_games_annotated.pgn)
+
+The exe was cross-compiled on Linux and has not been tested on Windows yet. GPLv3, inherited from Patricia (Adam Kulju).

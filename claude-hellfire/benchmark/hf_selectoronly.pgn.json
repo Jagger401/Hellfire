@@ -1,0 +1,49 @@
+{
+ "summary": {
+  "variant": "hf_selectoronly",
+  "games": 12,
+  "score_pct": 16.7,
+  "our_moves": 636,
+  "sacs_per100": 0.31,
+  "meaningful_per100": 0.16,
+  "pointless_per100": 0.16,
+  "queen_sacs": 0,
+  "multi_piece_sacs": 0,
+  "checks_per100": 5.3,
+  "avg_king_zone_attackers": 0.48,
+  "pct_moves_3plus_attackers": 0.5,
+  "avg_enemy_escape_sq": 3.52,
+  "avg_enemy_king_displacement": 0.97,
+  "max_displacement": 7,
+  "opening_aggression_pct": 36.8,
+  "avg_cpl": 37.5,
+  "blunders_per100": 1.57,
+  "avg_win_len": null
+ },
+ "sacs": [
+  {
+   "game": 2,
+   "ply": 21,
+   "move": "Kb8",
+   "fen": "2kr2nr/ppp2ppp/1bnp4/1B1N4/3PP2q/4BP2/PP3P1P/R2QK2R b KQ - 4 11",
+   "deficit": 3,
+   "sf_before": -64,
+   "sf_after": -69,
+   "kind": "meaningful",
+   "result": "1-0",
+   "white": "SF_skill20"
+  },
+  {
+   "game": 5,
+   "ply": 40,
+   "move": "Nxh6+",
+   "fen": "1rb2rk1/4bpp1/2p4p/p1q1p3/4P1N1/3B1Q2/P1P3PP/4RR1K w - - 2 21",
+   "deficit": 2,
+   "sf_before": -94,
+   "sf_after": -172,
+   "kind": "pointless",
+   "result": "0-1",
+   "white": "hf_selectoronly"
+  }
+ ]
+}

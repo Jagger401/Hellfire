@@ -1,0 +1,61 @@
+{
+ "summary": {
+  "variant": "hf_full",
+  "games": 12,
+  "score_pct": 12.5,
+  "our_moves": 608,
+  "sacs_per100": 0.49,
+  "meaningful_per100": 0.49,
+  "pointless_per100": 0.0,
+  "queen_sacs": 0,
+  "multi_piece_sacs": 1,
+  "checks_per100": 9.0,
+  "avg_king_zone_attackers": 0.61,
+  "pct_moves_3plus_attackers": 0.8,
+  "avg_enemy_escape_sq": 3.28,
+  "avg_enemy_king_displacement": 1.1,
+  "max_displacement": 7,
+  "opening_aggression_pct": 32.6,
+  "avg_cpl": 39.8,
+  "blunders_per100": 2.14,
+  "avg_win_len": null
+ },
+ "sacs": [
+  {
+   "game": 2,
+   "ply": 13,
+   "move": "d5",
+   "fen": "r1bqk2r/pppp1ppp/1b3n2/4P3/2B1P3/2P5/PP3PPP/RNBQK2R b KQkq - 0 7",
+   "deficit": 2,
+   "sf_before": -83,
+   "sf_after": -73,
+   "kind": "meaningful",
+   "result": "1/2-1/2",
+   "white": "SF_skill20"
+  },
+  {
+   "game": 4,
+   "ply": 39,
+   "move": "Nf4",
+   "fen": "r5k1/pp1b1pp1/5n1p/2Np3n/2pP2PB/2r2P2/P6P/R2B1RK1 b - - 1 20",
+   "deficit": 3,
+   "sf_before": -110,
+   "sf_after": 21,
+   "kind": "meaningful",
+   "result": "1/2-1/2",
+   "white": "SF_skill20"
+  },
+  {
+   "game": 12,
+   "ply": 25,
+   "move": "Qg4",
+   "fen": "r2k1b1r/1pN2ppp/2n3n1/p1PpPbq1/1P6/P4N2/5PPP/R2QKB1R b KQ - 3 13",
+   "deficit": 5,
+   "sf_before": -96,
+   "sf_after": -96,
+   "kind": "meaningful",
+   "result": "1-0",
+   "white": "SF_skill20"
+  }
+ ]
+}
