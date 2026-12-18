@@ -3,20 +3,20 @@
   'use strict';
   const C = self.HFChess, Engine = self.HFEngine;
   const { Board, WHITE, BLACK, PAWN, KING, uci, parseUci, mFrom, mTo, mPromo, mv, typeOf, colorOf, rankOf, fileOf, sqName } = C;
-  const VERSION = '1.2.1';
+  const VERSION = '1.3.0';
   const KEY = 'hellfire-mobile-v1', KAMA_KEY = 'hellfire-mobile-kama2';
   const $ = id => document.getElementById(id);
   const LETTER = ' pnbrqk';
 
   // ---- state ---------------------------------------------------------------------
-  const state = { opponent: 'blaze', side: 'w', risk: 250, time: 5, showEval: true, flip: false, edit: false, blackBottom: false, moves: [], info: {}, last: null, started: Date.now() };
+  const state = { opponent: 'blaze', garyBook: false, side: 'w', risk: 250, time: 5, showEval: true, flip: false, edit: false, blackBottom: false, moves: [], info: {}, last: null, started: Date.now() };
   let board = new Board(), sel = -1, targets = [], thinking = false, token = 0, thinkStart = 0, thinkSecs = 0, pendingPromo = null, toast = '';
 
   function load() {
     try {
       const raw = localStorage.getItem(KEY); if (!raw) return;
       const s = JSON.parse(raw);
-      for (const k of ['opponent', 'side', 'risk', 'time', 'showEval', 'flip', 'edit', 'blackBottom', 'info', 'last', 'started']) if (k in s) state[k] = s[k];
+      for (const k of ['opponent', 'garyBook', 'side', 'risk', 'time', 'showEval', 'flip', 'edit', 'blackBottom', 'info', 'last', 'started']) if (k in s) state[k] = s[k];
       if (!Engine.OPPONENTS[state.opponent]) state.opponent = 'blaze';
       state.risk = Math.min(400, Math.max(55, +state.risk || 250)); state.time = Math.min(30, Math.max(1, +state.time || 5));
       if (!('blackBottom' in s)) state.blackBottom = (state.side === 'b') !== !!state.flip; // saves from 1.0
@@ -26,8 +26,9 @@
     } catch (e) { /* storage unavailable or corrupt: start fresh */ }
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode */ } }
-  let kama = '';
-  try { kama = localStorage.getItem(KAMA_KEY) || ''; } catch (e) { /* no storage */ }
+  let kama = '', kamaSource = 'bundled';
+  try { kama = localStorage.getItem(KAMA_KEY) || ''; if (kama.trim()) kamaSource = 'imported'; } catch (e) { /* no storage */ }
+  async function bundledKama() { try { const r = await fetch('engine/kama2.txt'); return r.ok ? await r.text() : ''; } catch (e) { return ''; } }
   const opp = () => Engine.OPPONENTS[state.opponent];
   // Load the selected opponent only; the other one's workers are terminated.
   function startEngine() { Engine.load(state.opponent, kama); }
@@ -35,9 +36,9 @@
     if (!Engine.OPPONENTS[kind] || kind === state.opponent && Engine.kind === kind) return;
     token++; Engine.cancel(); thinking = false; state.opponent = kind; toast = ''; save(); render(); startEngine();
   }
-  function setKama(text) {
-    kama = String(text || '');
-    try { localStorage.setItem(KAMA_KEY, kama); } catch (e) { /* kept for this session only */ }
+  function setKama(text, source) {
+    kama = String(text || ''); kamaSource = source || 'imported';
+    try { if (kamaSource === 'bundled') localStorage.removeItem(KAMA_KEY); else localStorage.setItem(KAMA_KEY, kama); } catch (e) { /* kept for this session only */ }
     if (state.opponent === 'gary') { token++; Engine.cancel(); thinking = false; Engine.kind = null; startEngine(); }
     render();
   }
@@ -100,7 +101,9 @@
     state.moves.forEach((u, i) => {
       const m = parseUci(u), san = b.san(m), inf = state.info[i + 1];
       if (i % 2 === 0) html += `<span class="n">${i / 2 + 1}.</span>`;
-      html += `<span class="m${i === state.moves.length - 1 ? ' cur' : ''}${inf && inf.cost > 0 ? ' sac' : ''}">${san}</span>`;
+      const secs = inf && (inf.search !== undefined ? inf.search : inf.ms);
+      const tm = inf && inf.book ? '<small class="t">book</small>' : secs !== undefined && secs !== null ? `<small class="t">${(secs / 1000).toFixed(1)}s</small>` : '';
+      html += `<span class="m${i === state.moves.length - 1 ? ' cur' : ''}${inf && inf.cost > 0 ? ' sac' : ''}">${san}${tm}</span>`;
       b.push(m);
     });
     const el = $('moves');
@@ -254,16 +257,22 @@
       }
       last.rows.sort((p, q) => q.pick - p.pick || p.cost - q.cost);
       last.rows = last.rows.slice(0, 7);
-      last.note = chosen === t.best ? `Played the best verified move in ${(res.ms / 1000).toFixed(1)} s.`
-        : `Chose ${b.san(res.move)} over ${b.san(parseUci(t.best))}, investing ${inf.cost} cp (RiskCeiling ${state.risk}) for the attack. ${(res.ms / 1000).toFixed(1)} s.`;
+      inf.search = res.ms;
+      last.note = (chosen === t.best ? `Played the best verified move.`
+        : `Chose ${b.san(res.move)} over ${b.san(parseUci(t.best))}, investing ${inf.cost} cp (RiskCeiling ${state.risk}) for the attack.`) + ` Searched ${(res.ms / 1000).toFixed(2)} s (limit ${state.time} s).`;
     } else if (res.plain) {
-      if (res.plain.score !== null) inf.score = sign * res.plain.score;
+      const pl = res.plain;
+      if (pl.score !== null) inf.score = sign * pl.score;
+      if (pl.searchMs !== null) inf.search = pl.searchMs;
+      inf.book = !!pl.book; inf.depth = pl.depth;
       last.note = !res.complete ? 'Engine did not answer: played a fallback move.'
-        : res.plain.book ? `Rodent IV \u00b7 Kama2: opening book move, ${(res.ms / 1000).toFixed(1)} s.` : `Rodent IV \u00b7 Kama2, ${(res.ms / 1000).toFixed(1)} s.`;
+        : pl.book ? `Gary Rod \u00b7 Kama2: opening book move (book is on), no search.`
+        : `Gary Rod \u00b7 Kama2: searched ${pl.searchMs !== null ? (pl.searchMs / 1000).toFixed(2) : '?'} s to depth ${pl.depth} (limit ${state.time} s, book ${state.garyBook ? 'on' : 'off'}).`;
     } else {
       const s = Engine.inferno && Engine.inferno.lastScore;
       if (res.complete && s !== null && s !== undefined) inf.score = sign * s;
-      last.note = res.complete ? `Forced or decisive move, no comparison needed. ${(res.ms / 1000).toFixed(1)} s.` : 'Time limit reached: played the latest verified candidate.';
+      inf.search = res.ms;
+      last.note = res.complete ? `Forced or decisive move, no comparison needed. Searched ${(res.ms / 1000).toFixed(2)} s.` : 'Time limit reached: played the latest verified candidate.';
     }
     if (res.failures && res.failures.length) last.note += ' Advisor disabled: ' + res.failures.map(f => f[1]).join(', ') + '.';
     state.info[ply] = inf; state.last = last;
@@ -337,11 +346,18 @@
     $('risk').value = state.risk; $('riskOut').textContent = state.risk;
     $('time').value = state.time; $('timeOut').textContent = state.time + ' s';
     $('showEval').checked = !!state.showEval;
+    $('garyBook').checked = !!state.garyBook;
   }
   $('bSet').onclick = () => { syncSettings(); markOpp(); $('kamaText').value = kama; $('pgn').value = pgn(); renderEngines(); open('sSet'); };
   $('risk').oninput = e => { state.risk = +e.target.value; $('riskOut').textContent = state.risk; save(); };
   $('riskChips').onclick = e => { if (e.target.tagName === 'BUTTON') { state.risk = +e.target.textContent; syncSettings(); save(); } };
   $('time').oninput = e => { state.time = +e.target.value; $('timeOut').textContent = state.time + ' s'; save(); };
+  $('garyBook').onchange = e => { state.garyBook = e.target.checked; Engine.garyBook = state.garyBook; save(); renderEngines(); };
+  $('kamaReset').onclick = async e => {
+    const txt = await bundledKama();
+    if (!txt.trim()) { flash(e.target, 'Not available'); return; }
+    $('kamaText').value = txt; setKama(txt, 'bundled'); renderEngines(); flash(e.target, 'Reset');
+  };
   $('showEval').onchange = e => { state.showEval = e.target.checked; save(); render(); };
   function renderEngines() {
     const d = Engine.detail, names = opp().parts;
@@ -349,11 +365,13 @@
     const p = Engine.personality;
     if (state.opponent === 'gary' && Engine.state === 'ready' && p) html += `<br>Rodent confirmed: ${p.confirm.replace(/</g, '&lt;')}; ${p.options} options applied.` + (p.missingBooks.length ? ` Book files it asked for that are not bundled: ${p.missingBooks.join(', ').replace(/</g, '&lt;')}.` : '');
     $('engines').innerHTML = html;
-    $('kamaState').textContent = kama.trim() ? `Kama2 file stored on this device (${kama.split(/\r?\n/).filter(l => /^\s*setoption/i.test(l)).length} option lines).` : 'No Kama2 file available. Gary Rod cannot play without it.';
+    const n = kama.split(/\r?\n/).filter(l => /^\s*setoption/i.test(l)).length;
+    $('kamaState').textContent = !kama.trim() ? 'No Kama2 file available. Gary Rod cannot play without it.'
+      : kamaSource === 'bundled' ? `Using the bundled Kama2 (${n} settings).` : `Using an imported file (${n} settings). Reset to Kama2 restores the bundled one.`;
     $('ver').textContent = 'Version ' + VERSION;
   }
   $('kamaFile').onchange = async e => { const f = e.target.files[0]; if (f) { $('kamaText').value = await f.text(); } };
-  $('kamaUse').onclick = e => { setKama($('kamaText').value); renderEngines(); flash(e.target, kama.trim() ? 'Stored' : 'Cleared'); };
+  $('kamaUse').onclick = e => { setKama($('kamaText').value, 'imported'); renderEngines(); flash(e.target, kama.trim() ? 'Stored' : 'Cleared'); };
 
   // ---- offline -------------------------------------------------------------------
   function netStatus(text, ok) { const n = $('net'); n.textContent = text; n.className = ok ? 'ok' : ''; }
@@ -376,7 +394,8 @@
   setupOffline();
   // Gary Rod's Kama2 file ships with the app; a file imported in Settings takes precedence.
   (async () => {
-    if (!kama.trim()) { try { const r = await fetch('engine/kama2.txt'); if (r.ok) kama = await r.text(); } catch (e) { /* stays empty */ } }
+    if (!kama.trim()) { kama = await bundledKama(); kamaSource = 'bundled'; }
+    Engine.garyBook = !!state.garyBook;
     startEngine();
   })();
   // test hook (used by the automated browser checks)
@@ -385,5 +404,5 @@
     for (const u of moves) { board.pushUci(u); state.moves.push(u); }
     save(); render(); maybeEngine();
   }
-  self.__hf = { setOpponent, setKama, makeMove, loadGame, state, get board() { return board; }, Engine, play: u => { const m = parseUci(u); if (!board.isLegal(m)) throw new Error('illegal move ' + u); play(m); }, newGame, undo, pgn, get thinking() { return thinking; } };
+  self.__hf = { get kamaSource() { return kamaSource; }, setOpponent, setKama, makeMove, loadGame, state, get board() { return board; }, Engine, play: u => { const m = parseUci(u); if (!board.isLegal(m)) throw new Error('illegal move ' + u); play(m); }, newGame, undo, pgn, get thinking() { return thinking; } };
 })();

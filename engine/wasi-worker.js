@@ -20,9 +20,12 @@ onmessage = async e => {
   const msg = e.data;
   try {
     if (msg.type === 'init') { await load(msg); postMessage({ id: msg.id, lines: [] }); return; }
-    out = [];
-    for (const c of msg.cmds) engine.cmd(c);
-    postMessage({ id: msg.id, lines: out });
+    out = []; let goMs = null;
+    for (const c of msg.cmds) {
+      if (c.startsWith('go')) { const t0 = performance.now(); engine.cmd(c); goMs = performance.now() - t0; } // measured search duration
+      else engine.cmd(c);
+    }
+    postMessage({ id: msg.id, lines: out, goMs });
   } catch (err) {
     postMessage({ id: msg.id, error: String(err && err.message || err) });
   }

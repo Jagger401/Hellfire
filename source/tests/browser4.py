@@ -15,7 +15,7 @@ async def main():
         await pg.goto('http://localhost:8377/');await state('ready')
         await pg.wait_for_function("document.getElementById('net').textContent.includes('offline ready')",timeout=180000)
         check('default opponent is Blaze with three workers',await ev("__hf.Engine.kind")=='blaze' and await ev("__hf.Engine.transports.length")==3)
-        await ev("__hf.newGame('w');__hf.state.time=1");await ev("__hf.setOpponent('gary')");await state('error')
+        await ev("__hf.newGame('w');__hf.state.time=1");await ev("__hf.setKama('','imported')");await ev("__hf.setOpponent('gary')");await state('error')
         check('Gary without Kama2 file refuses to play (no substitute)','Kama2' in await pg.inner_text('#msg'),await pg.inner_text('#msg'))
         await ev("__hf.play('e2e4')");await asyncio.sleep(1.5)
         check('no engine move without the file',await ev("__hf.state.moves.length")==1)

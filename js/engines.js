@@ -10,7 +10,7 @@
   class WasiTransport {
     constructor(wasm, files, extra) {
       this.w = new Worker('engine/wasi-worker.js'); this.seq = 0; this.pending = new Map();
-      this.w.onmessage = e => { const p = this.pending.get(e.data.id); if (!p) return; this.pending.delete(e.data.id); e.data.error ? p.rej(new Error(e.data.error)) : p.res(e.data.lines); };
+      this.w.onmessage = e => { const p = this.pending.get(e.data.id); if (!p) return; this.pending.delete(e.data.id); if (e.data.error) p.rej(new Error(e.data.error)); else { const l = e.data.lines; l.goMs = e.data.goMs; p.res(l); } };
       this.w.onerror = e => { for (const p of this.pending.values()) p.rej(new Error(e.message || 'worker error')); this.pending.clear(); };
       this.ready = this._post(Object.assign({ type: 'init', wasm, files }, extra || {}));
     }
@@ -48,7 +48,7 @@
   const KAMA_FILE = 'kama2.txt';
 
   const Engine = {
-    OPPONENTS, state: 'idle', kind: null, detail: {}, inferno: null, rodent: null, busy: null, gameKey: 1, loadSeq: 0, transports: [], onStatus: () => {},
+    OPPONENTS, garyBook: false, state: 'idle', kind: null, detail: {}, inferno: null, rodent: null, busy: null, gameKey: 1, loadSeq: 0, transports: [], onStatus: () => {},
     unload() {
       this.cancel();
       for (const t of this.transports) { try { t.close(); } catch (e) { /* already gone */ } }
@@ -134,26 +134,32 @@
   // Gary Rod: one plain "go movetime" on Rodent, as a GUI would send it.
   Engine._thinkGary = async function (board, seconds, task, prev, t0) {
     const e = this.rodent, legal = board.legalMoves();
-    let move = legal[0], score = null, book = false, error = null, complete = false;
+    let move = legal[0], score = null, book = false, error = null, complete = false, searchMs = null, depth = null, searched = false;
     const run = (async () => {
       if (prev) await prev;
       if (task.done) return;
       e.gameKey = this.gameKey;
       const cmds = [];
       if (e.first || e.game !== e.gameKey) { e.first = false; e.game = e.gameKey; cmds.push('ucinewgame', 'isready'); }
+      // Opening book off by default: Kama2's evaluation chooses every move from move one.
+      cmds.push('setoption name UseBook value ' + (this.garyBook ? 'true' : 'false'));
       cmds.push(board.positionCommand(), 'go movetime ' + Math.max(50, Math.round(seconds * 1000 - 60)));
       const out = await e.t.run(cmds, 'bestmove');
       for (const l of out) {
         const m = / score (cp|mate) (-?\d+)/.exec(l);
+        const tm = / time (\d+)/.exec(l), dp = /^info depth (\d+)/.exec(l);
+        if (l.startsWith('info ') && tm) searched = true;  // a book move prints one info line with no time field
+        if (l.startsWith('info ') && dp && m) depth = +dp[1];
         if (l.startsWith('info ') && m) score = m[1] === 'cp' ? +m[2] : (+m[2] > 0 ? 30000 - +m[2] : -30000 - +m[2]);
         if (l.startsWith('bestmove')) { const mvv = root.HFChess.parseUci((l.split(/\s+/)[1] || '').trim()); if (mvv && legal.includes(mvv)) { move = mvv; complete = true; } }
       }
-      book = complete && score === null;
+      book = complete && !searched;
+      searchMs = book || out.goMs == null ? null : Math.round(out.goMs);
     })();
     this.busy = run.catch(() => {});
     try { await run; } catch (err) { error = err; }
     const cancelled = task.done; task.done = true;
-    return { move, cancelled, complete, error, ms: Math.round((now() - t0) * 1000), trace: null, plain: { score, book }, failures: [] };
+    return { move, cancelled, complete, error, ms: Math.round((now() - t0) * 1000), trace: null, plain: { score, book, searchMs, depth }, failures: [] };
   };
   root.HFEngine = Engine;
 })(self);
