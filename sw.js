@@ -1,11 +1,11 @@
 // HELLFIRE Mobile service worker: everything the app needs is stored on first visit,
 // after which the app loads and plays with no network at all.
-const VERSION = 'hellfire-mobile-1.2.0';
+const VERSION = 'hellfire-mobile-1.2.1';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'js/chess.js', 'js/selector.js', 'js/engines.js', 'js/app.js',
   'engine/wasi.js', 'engine/wasi-worker.js', 'engine/personalities.json',
-  'engine/patricia.wasm', 'engine/scout.wasm', 'engine/rodent.wasm', 'engine/books/rodent.bin', 'engine/books/guide.bin',
+  'engine/patricia.wasm', 'engine/scout.wasm', 'engine/rodent.wasm', 'engine/kama2.txt', 'engine/books/rodent.bin', 'engine/books/guide.bin',
   'engine/stockfish-17.1-lite-single-03e3232.js', 'engine/stockfish-17.1-lite-single-03e3232.wasm',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
 ];

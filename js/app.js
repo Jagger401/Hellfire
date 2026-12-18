@@ -3,7 +3,7 @@
   'use strict';
   const C = self.HFChess, Engine = self.HFEngine;
   const { Board, WHITE, BLACK, PAWN, KING, uci, parseUci, mFrom, mTo, mPromo, mv, typeOf, colorOf, rankOf, fileOf, sqName } = C;
-  const VERSION = '1.2.0';
+  const VERSION = '1.2.1';
   const KEY = 'hellfire-mobile-v1', KAMA_KEY = 'hellfire-mobile-kama2';
   const $ = id => document.getElementById(id);
   const LETTER = ' pnbrqk';
@@ -349,7 +349,7 @@
     const p = Engine.personality;
     if (state.opponent === 'gary' && Engine.state === 'ready' && p) html += `<br>Rodent confirmed: ${p.confirm.replace(/</g, '&lt;')}; ${p.options} options applied.` + (p.missingBooks.length ? ` Book files it asked for that are not bundled: ${p.missingBooks.join(', ').replace(/</g, '&lt;')}.` : '');
     $('engines').innerHTML = html;
-    $('kamaState').textContent = kama.trim() ? `Kama2 file stored on this device (${kama.split(/\r?\n/).filter(l => /^\s*setoption/i.test(l)).length} option lines).` : 'No Kama2 file imported yet. Gary Rod cannot play without it.';
+    $('kamaState').textContent = kama.trim() ? `Kama2 file stored on this device (${kama.split(/\r?\n/).filter(l => /^\s*setoption/i.test(l)).length} option lines).` : 'No Kama2 file available. Gary Rod cannot play without it.';
     $('ver').textContent = 'Version ' + VERSION;
   }
   $('kamaFile').onchange = async e => { const f = e.target.files[0]; if (f) { $('kamaText').value = await f.text(); } };
@@ -374,7 +374,11 @@
   load(); syncSettings(); render();
   Engine.onStatus = () => { render(); if ($('sSet').classList.contains('open')) renderEngines(); if (Engine.state === 'ready') maybeEngine(); };
   setupOffline();
-  startEngine();
+  // Gary Rod's Kama2 file ships with the app; a file imported in Settings takes precedence.
+  (async () => {
+    if (!kama.trim()) { try { const r = await fetch('engine/kama2.txt'); if (r.ok) kama = await r.text(); } catch (e) { /* stays empty */ } }
+    startEngine();
+  })();
   // test hook (used by the automated browser checks)
   function loadGame(moves, side) {
     newGameQuiet(side);

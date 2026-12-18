@@ -56,6 +56,6 @@ HELLFIRE, Stockfish and Rodent IV are GPLv3 (`../licenses/GPL-3.0.txt`). Patrici
 `engine/rodent.wasm` is unmodified Rodent IV 0.33 from [nescitus/rodent-iv](https://github.com/nescitus/rodent-iv)
 (commit 5760f47), built with the same `build_scout.sh` and `patch_scout.py` (process I/O only), with the upstream
 `books/rodent.bin` and `books/guide.bin`. At fixed depth it reproduces a native build's node count, score and PV exactly.
-The Kama2 personality is not part of Rodent IV and is not distributed here: the user imports their own `kama2.txt`
-in Settings, and it is loaded with `setoption name PersonalityFile value kama2.txt`. Without it Gary Rod does not play.
+The Kama2 personality is not part of Rodent IV. Since 1.2.1 the owner's file is bundled as `engine/kama2.txt` (a replacement can be imported
+in Settings); it is loaded with `setoption name PersonalityFile value kama2.txt`. Without it Gary Rod does not play.
 Only the selected opponent's engines are loaded; switching terminates the other's Web Workers.
