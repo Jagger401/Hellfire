@@ -9,6 +9,8 @@ async function load(msg) {
     const enc = new TextEncoder();
     for (const k in pack) files[k] = enc.encode(pack[k]);
   }
+  for (const k in (msg.text || {})) files[k] = new TextEncoder().encode(msg.text[k]);
+  for (const k in (msg.bin || {})) files[k] = new Uint8Array(await (await fetch(msg.bin[k])).arrayBuffer());
   let mod;
   try { mod = await WebAssembly.compileStreaming(fetch(msg.wasm)); }
   catch (e) { mod = await WebAssembly.compile(await (await fetch(msg.wasm)).arrayBuffer()); }

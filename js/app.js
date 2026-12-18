@@ -3,20 +3,21 @@
   'use strict';
   const C = self.HFChess, Engine = self.HFEngine;
   const { Board, WHITE, BLACK, PAWN, KING, uci, parseUci, mFrom, mTo, mPromo, mv, typeOf, colorOf, rankOf, fileOf, sqName } = C;
-  const VERSION = '1.1.0';
-  const KEY = 'hellfire-mobile-v1';
+  const VERSION = '1.2.0';
+  const KEY = 'hellfire-mobile-v1', KAMA_KEY = 'hellfire-mobile-kama2';
   const $ = id => document.getElementById(id);
   const LETTER = ' pnbrqk';
 
   // ---- state ---------------------------------------------------------------------
-  const state = { side: 'w', risk: 250, time: 5, showEval: true, flip: false, edit: false, blackBottom: false, moves: [], info: {}, last: null, started: Date.now() };
+  const state = { opponent: 'blaze', side: 'w', risk: 250, time: 5, showEval: true, flip: false, edit: false, blackBottom: false, moves: [], info: {}, last: null, started: Date.now() };
   let board = new Board(), sel = -1, targets = [], thinking = false, token = 0, thinkStart = 0, thinkSecs = 0, pendingPromo = null, toast = '';
 
   function load() {
     try {
       const raw = localStorage.getItem(KEY); if (!raw) return;
       const s = JSON.parse(raw);
-      for (const k of ['side', 'risk', 'time', 'showEval', 'flip', 'edit', 'blackBottom', 'info', 'last', 'started']) if (k in s) state[k] = s[k];
+      for (const k of ['opponent', 'side', 'risk', 'time', 'showEval', 'flip', 'edit', 'blackBottom', 'info', 'last', 'started']) if (k in s) state[k] = s[k];
+      if (!Engine.OPPONENTS[state.opponent]) state.opponent = 'blaze';
       state.risk = Math.min(400, Math.max(55, +state.risk || 250)); state.time = Math.min(30, Math.max(1, +state.time || 5));
       if (!('blackBottom' in s)) state.blackBottom = (state.side === 'b') !== !!state.flip; // saves from 1.0
       const b = new Board();
@@ -25,6 +26,21 @@
     } catch (e) { /* storage unavailable or corrupt: start fresh */ }
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode */ } }
+  let kama = '';
+  try { kama = localStorage.getItem(KAMA_KEY) || ''; } catch (e) { /* no storage */ }
+  const opp = () => Engine.OPPONENTS[state.opponent];
+  // Load the selected opponent only; the other one's workers are terminated.
+  function startEngine() { Engine.load(state.opponent, kama); }
+  function setOpponent(kind) {
+    if (!Engine.OPPONENTS[kind] || kind === state.opponent && Engine.kind === kind) return;
+    token++; Engine.cancel(); thinking = false; state.opponent = kind; toast = ''; save(); render(); startEngine();
+  }
+  function setKama(text) {
+    kama = String(text || '');
+    try { localStorage.setItem(KAMA_KEY, kama); } catch (e) { /* kept for this session only */ }
+    if (state.opponent === 'gary') { token++; Engine.cancel(); thinking = false; Engine.kind = null; startEngine(); }
+    render();
+  }
   const userColor = () => state.side === 'w' ? WHITE : BLACK;
   // Edit mode: the engine is parked and both sides are moved by hand.
   const engineTurn = () => !state.edit && board.turn !== userColor();
@@ -57,7 +73,7 @@
       if ((i >> 3) === 7) html += `<span class="co f">${'abcdefgh'[fileOf(s)]}</span>`;
       if (el.innerHTML !== html) el.innerHTML = html;
     }
-    const eng = 'HELLFIRE 0.3 Hybrid', you = 'You';
+    const eng = opp().name, you = 'You';
     const topIsWhite = flipped();
     const label = col => state.edit ? (col === WHITE ? 'White' : 'Black') : col === userColor() ? you : eng;
     $('topName').textContent = label(topIsWhite ? WHITE : BLACK);
@@ -94,10 +110,10 @@
   const fmtScore = cp => Math.abs(cp) > 29000 ? (cp > 0 ? '+' : '\u2212') + 'M' + (30000 - Math.abs(cp)) : (cp > 0 ? '+' : cp < 0 ? '\u2212' : '') + (Math.abs(cp) / 100).toFixed(2);
   function renderStatus(st) {
     let msg;
-    if (st.over) msg = st.reason + (st.result === '1/2-1/2' ? ' \u2014 draw' : ' \u2014 ' + ((st.result === '1-0') === (state.side === 'w') ? 'you win' : 'HELLFIRE wins'));
-    else if (Engine.state === 'error') msg = 'Engine failed to load: ' + (Engine.error || 'unknown error');
-    else if (Engine.state !== 'ready') msg = 'Loading engines\u2026';
-    else if (thinking) msg = 'HELLFIRE is thinking\u2026';
+    if (st.over) msg = st.reason + (st.result === '1/2-1/2' ? ' \u2014 draw' : ' \u2014 ' + (state.edit ? (st.result === '1-0' ? 'White wins' : 'Black wins') : (st.result === '1-0') === (state.side === 'w') ? 'you win' : opp().name + ' wins'));
+    else if (Engine.state === 'error') msg = Engine.error || 'Engine failed to load.';
+    else if (Engine.state !== 'ready') msg = 'Loading ' + opp().name + '\u2026';
+    else if (thinking) msg = opp().name + ' is thinking\u2026';
     else if (state.edit) msg = (st.check ? 'Check. ' : '') + 'Edit mode: move either side. ' + (board.turn === WHITE ? 'White' : 'Black') + ' to move.';
     else msg = (st.check ? 'Check. ' : '') + 'Your move';
     if (toast) msg = toast;
@@ -240,6 +256,10 @@
       last.rows = last.rows.slice(0, 7);
       last.note = chosen === t.best ? `Played the best verified move in ${(res.ms / 1000).toFixed(1)} s.`
         : `Chose ${b.san(res.move)} over ${b.san(parseUci(t.best))}, investing ${inf.cost} cp (RiskCeiling ${state.risk}) for the attack. ${(res.ms / 1000).toFixed(1)} s.`;
+    } else if (res.plain) {
+      if (res.plain.score !== null) inf.score = sign * res.plain.score;
+      last.note = !res.complete ? 'Engine did not answer: played a fallback move.'
+        : res.plain.book ? `Rodent IV \u00b7 Kama2: opening book move, ${(res.ms / 1000).toFixed(1)} s.` : `Rodent IV \u00b7 Kama2, ${(res.ms / 1000).toFixed(1)} s.`;
     } else {
       const s = Engine.inferno && Engine.inferno.lastScore;
       if (res.complete && s !== null && s !== undefined) inf.score = sign * s;
@@ -258,7 +278,7 @@
   // ---- PGN -----------------------------------------------------------------------
   function pgn() {
     const st = board.status(), d = new Date(state.started), pad = n => String(n).padStart(2, '0');
-    const eng = `HELLFIRE 0.3 Hybrid Mobile (RiskCeiling ${state.risk}, ${state.time}s)`;
+    const eng = state.opponent === 'gary' ? `Gary Rod (Rodent IV 0.33, Kama2, ${state.time}s)` : `Blaze Hellfire (HELLFIRE 0.3 Hybrid Mobile, RiskCeiling ${state.risk}, ${state.time}s)`;
     const result = st.over ? st.result : '*';
     const tags = [['Event', 'HELLFIRE Mobile game'], ['Site', 'iPhone, offline'], ['Date', `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`], ['Round', '-'],
       ['White', state.side === 'w' ? 'Player' : eng], ['Black', state.side === 'b' ? 'Player' : eng], ['Result', result]];
@@ -295,7 +315,9 @@
   // ---- sheets and settings -------------------------------------------------------
   const open = id => $(id).classList.add('open'), close = el => el.classList.remove('open');
   document.querySelectorAll('.sheet').forEach(s => s.addEventListener('click', e => { if (e.target === s || e.target.closest('[data-close]')) close(s); }));
-  $('bNew').onclick = () => open('sNew');
+  const markOpp = () => document.querySelectorAll('[data-opp]').forEach(b => b.classList.toggle('on', b.dataset.opp === state.opponent));
+  document.querySelectorAll('[data-opp]').forEach(b => b.onclick = () => { setOpponent(b.dataset.opp); markOpp(); renderEngines(); });
+  $('bNew').onclick = () => { markOpp(); open('sNew'); };
   $('sNew').querySelectorAll('[data-side]').forEach(b => b.onclick = () => { close($('sNew')); newGame(b.dataset.side); });
   $('bUndo').onclick = undo;
   $('bFlip').onclick = () => { state.blackBottom = !state.blackBottom; save(); render(); };
@@ -316,16 +338,22 @@
     $('time').value = state.time; $('timeOut').textContent = state.time + ' s';
     $('showEval').checked = !!state.showEval;
   }
-  $('bSet').onclick = () => { syncSettings(); $('pgn').value = pgn(); renderEngines(); open('sSet'); };
+  $('bSet').onclick = () => { syncSettings(); markOpp(); $('kamaText').value = kama; $('pgn').value = pgn(); renderEngines(); open('sSet'); };
   $('risk').oninput = e => { state.risk = +e.target.value; $('riskOut').textContent = state.risk; save(); };
   $('riskChips').onclick = e => { if (e.target.tagName === 'BUTTON') { state.risk = +e.target.textContent; syncSettings(); save(); } };
   $('time').oninput = e => { state.time = +e.target.value; $('timeOut').textContent = state.time + ' s'; save(); };
   $('showEval').onchange = e => { state.showEval = e.target.checked; save(); render(); };
   function renderEngines() {
-    const d = Engine.detail, names = ['Stockfish 17.1', 'Patricia 5.1', 'Scout (Amanda)'];
-    $('engines').innerHTML = 'Engines: ' + names.map(n => `<span class="${d[n] === 'ok' ? 'ok' : d[n] ? 'bad' : ''}">${n} ${d[n] === 'ok' ? '\u2713' : d[n] || '\u2026'}</span>`).join(' \u00b7 ');
+    const d = Engine.detail, names = opp().parts;
+    let html = opp().name + ' (' + opp().engine + '): ' + names.map(n => `<span class="${d[n] === 'ok' ? 'ok' : d[n] ? 'bad' : ''}">${n} ${d[n] === 'ok' ? '\u2713' : d[n] || '\u2026'}</span>`).join(' \u00b7 ');
+    const p = Engine.personality;
+    if (state.opponent === 'gary' && Engine.state === 'ready' && p) html += `<br>Rodent confirmed: ${p.confirm.replace(/</g, '&lt;')}; ${p.options} options applied.` + (p.missingBooks.length ? ` Book files it asked for that are not bundled: ${p.missingBooks.join(', ').replace(/</g, '&lt;')}.` : '');
+    $('engines').innerHTML = html;
+    $('kamaState').textContent = kama.trim() ? `Kama2 file stored on this device (${kama.split(/\r?\n/).filter(l => /^\s*setoption/i.test(l)).length} option lines).` : 'No Kama2 file imported yet. Gary Rod cannot play without it.';
     $('ver').textContent = 'Version ' + VERSION;
   }
+  $('kamaFile').onchange = async e => { const f = e.target.files[0]; if (f) { $('kamaText').value = await f.text(); } };
+  $('kamaUse').onclick = e => { setKama($('kamaText').value); renderEngines(); flash(e.target, kama.trim() ? 'Stored' : 'Cleared'); };
 
   // ---- offline -------------------------------------------------------------------
   function netStatus(text, ok) { const n = $('net'); n.textContent = text; n.className = ok ? 'ok' : ''; }
@@ -346,12 +374,12 @@
   load(); syncSettings(); render();
   Engine.onStatus = () => { render(); if ($('sSet').classList.contains('open')) renderEngines(); if (Engine.state === 'ready') maybeEngine(); };
   setupOffline();
-  Engine.load();
+  startEngine();
   // test hook (used by the automated browser checks)
   function loadGame(moves, side) {
     newGameQuiet(side);
     for (const u of moves) { board.pushUci(u); state.moves.push(u); }
     save(); render(); maybeEngine();
   }
-  self.__hf = { makeMove, loadGame, state, get board() { return board; }, Engine, play: u => play(parseUci(u)), newGame, undo, pgn, get thinking() { return thinking; } };
+  self.__hf = { setOpponent, setKama, makeMove, loadGame, state, get board() { return board; }, Engine, play: u => { const m = parseUci(u); if (!board.isLegal(m)) throw new Error('illegal move ' + u); play(m); }, newGame, undo, pgn, get thinking() { return thinking; } };
 })();

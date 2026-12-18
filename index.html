@@ -79,6 +79,7 @@ h1 small{font-size:11px;letter-spacing:.06em;color:var(--dim);-webkit-text-fill-
 input[type=range]{width:100%;accent-color:var(--ember);height:32px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .seg button{padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600;min-height:44px}
+.seg button small{color:var(--dim);font-weight:500}
 .seg button.on{border-color:var(--ember);color:var(--ember2)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .chips button{padding:6px 10px;border-radius:14px;border:1px solid var(--line);background:var(--bg);font-size:13px;min-height:32px}
@@ -103,7 +104,7 @@ textarea{width:100%;height:120px;background:var(--bg);color:var(--ink);border:1p
 
 <div id="app">
   <header>
-    <h1>HELLFIRE<small>0.3 Hybrid · Mobile</small></h1>
+    <h1>HELLFIRE<small>Mobile</small></h1>
     <div id="net">starting…</div>
   </header>
 
@@ -136,17 +137,24 @@ textarea{width:100%;height:120px;background:var(--bg);color:var(--ink);border:1p
 
 <div class="sheet" id="sNew"><div>
   <h2>New game</h2>
+  <div class="field"><label>Opponent</label>
+    <div class="seg"><button data-opp="blaze">Blaze Hellfire<br><small>Hybrid</small></button><button data-opp="gary">Gary Rod<br><small>Kama2</small></button></div>
+  </div>
   <div class="seg"><button data-side="w">Play White</button><button data-side="b">Play Black</button></div>
   <div class="field"><button class="btn" style="width:100%" data-close>Cancel</button></div>
 </div></div>
 
 <div class="sheet" id="sSet"><div>
   <h2>Settings</h2>
+  <div class="field"><label>Opponent</label>
+    <div class="seg"><button data-opp="blaze">Blaze Hellfire<br><small>Hybrid</small></button><button data-opp="gary">Gary Rod<br><small>Kama2</small></button></div>
+    <small>Only the selected opponent is loaded into memory. Switching keeps the current game.</small>
+  </div>
   <div class="field">
     <label for="risk">RiskCeiling <output id="riskOut">250</output></label>
     <input type="range" id="risk" min="55" max="400" step="5" value="250">
     <div class="chips" id="riskChips"><button>55</button><button>100</button><button>150</button><button>250</button><button>400</button></div>
-    <small>Most centipawns the engine may give up, by its own verified search, to play a more dangerous attacking move. The evidence gates still apply: a higher ceiling does not guarantee more sacrifices.</small>
+    <small>Blaze Hellfire only. Most centipawns the engine may give up, by its own verified search, to play a more dangerous attacking move. The evidence gates still apply: a higher ceiling does not guarantee more sacrifices.</small>
   </div>
   <div class="field">
     <label for="time">Thinking time <output id="timeOut">5 s</output></label>
@@ -161,9 +169,16 @@ textarea{width:100%;height:120px;background:var(--bg);color:var(--ink);border:1p
       <button class="btn" id="bCopy">Copy</button><button class="btn" id="bShare">Share</button><button class="btn" id="bSave">Save file</button>
     </div>
   </div>
+  <div class="field">
+    <label>Kama2 personality for Gary Rod</label>
+    <input type="file" id="kamaFile" accept=".txt,text/plain" style="width:100%;margin-bottom:6px">
+    <textarea id="kamaText" placeholder="Choose your kama2.txt above, or paste its full contents here (lines of: setoption name ... value ...)" style="height:84px"></textarea>
+    <button class="btn" id="kamaUse" style="width:100%;margin-top:8px">Use this Kama2 file</button>
+    <small id="kamaState"></small>
+  </div>
   <div class="field" id="engines"></div>
   <div class="field about">
-    HELLFIRE Mobile runs the HELLFIRE 0.3 Hybrid selector with Stockfish 17.1 (lite network), Patricia 5.1 and the HELLFIRE Scout (modified Rodent IV, Amanda) compiled to WebAssembly. Everything runs on this device. Maia and ABSURD are not included.
+    Blaze Hellfire is the HELLFIRE 0.3 Hybrid selector with Stockfish 17.1 (lite network), Patricia 5.1 and the HELLFIRE Scout (modified Rodent IV, Amanda). Gary Rod is unmodified Rodent IV 0.33 with its standard opening book, configured by the Kama2 personality file you import. All engines are WebAssembly and run on this device. Maia and ABSURD are not included.
     Free software under GPLv3; engine sources and build scripts are in the <a href="source/README.md">source</a> folder.
     <div id="ver"></div>
   </div>

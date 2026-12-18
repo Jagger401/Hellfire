@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build HELLFIRE Scout (modified Rodent IV 0.33) as a single-threaded wasm32-wasi reactor.
+# Build Rodent IV 0.33 (HELLFIRE Scout sources, or unmodified upstream sources) as a single-threaded wasm32-wasi reactor.
 set -eu
 SRC=${1:?path to HELLFIRE sources/src}; OUT=${2:?output wasm}
 HERE=$(cd "$(dirname "$0")" && pwd)

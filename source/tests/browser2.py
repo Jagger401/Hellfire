@@ -41,7 +41,7 @@ async def main():
         # 4. checkmate delivered by the engine (fool's mate) and detected
         await ev("__hf.loadGame(['f2f3','e7e5','g2g4'],'w')");await wait_moves(4)
         st=await pg.inner_text('#msg')
-        check('engine finds mate and game ends',(await ev("__hf.state.moves[3]"))=='d8h4' and 'Checkmate' in st and 'HELLFIRE wins' in st,st)
+        check('engine finds mate and game ends',(await ev("__hf.state.moves[3]"))=='d8h4' and 'Checkmate' in st and 'Blaze Hellfire wins' in st,st)
         check('no moves accepted after mate',await pg.locator('#board .sq.chk').count()==1)
         # 5. checkmate delivered by the user
         await ev("__hf.loadGame(['e2e4','e7e5','f1c4','b8c6','d1h5','g8f6'],'w')")
